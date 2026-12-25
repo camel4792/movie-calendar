@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Movies"><meta name="theme-color" content="#8f0c20">
-<title>Movie release calendar</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Movies"><meta name="theme-color" content="#2a0710">
+<title>Moving Pictures</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Anton&display=swap">
 <style>
 body{margin:0}[hidden]{display:none!important}
@@ -8,15 +8,16 @@ body{margin:0}[hidden]{display:none!important}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--red);z-index:6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#2a0710;z-index:6}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .w{max-width:1240px;margin:auto}
-header{background:repeating-linear-gradient(90deg,#8f0c20 0,#b3122b 22px,#c71f38 34px,#a50f27 52px,#8f0c20 64px);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding:calc(env(safe-area-inset-top,0px) + 26px) var(--gr) 24px var(--g)}
-h1{font:400 clamp(36px,9vw,52px)/1.05 Anton,Impact,sans-serif;margin:0 0 4px}
-header p{margin:0;font-weight:500}
+header{position:relative;overflow:hidden;background:#2a0710;color:#fff6dd;text-shadow:0 1px 10px #2a0710aa;margin-top:calc(-1*env(safe-area-inset-top,0px));padding:calc(env(safe-area-inset-top,0px) + 54px) var(--gr) 26px var(--g)}
+.beam,.lamp{--y:calc(env(safe-area-inset-top,0px) + 30px);position:absolute}.beam{inset:0;background:linear-gradient(100deg,#c3172f33 0,#e8694a55 45%,#ffc98a88 78%,#ffe9b0 96%);clip-path:polygon(calc(100% - 30px) var(--y),0 -60%,0 170%)}.lamp{right:20px;top:calc(var(--y) - 10px);width:20px;height:20px;border-radius:50%;background:#fffbe9;box-shadow:0 0 18px 5px #ffe9b0aa}header::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(#2a071000,#2a0710)}header .w{position:relative;z-index:1}
+h1{font:400 clamp(40px,12.4vw,64px)/1.02 Anton,Impact,sans-serif;margin:0 0 6px}
+header p{margin:0;font-weight:500;color:#ffe2b8}
 h2{font:400 28px/1.1 Anton,Impact,sans-serif;margin:0}
-.shelf{background:#8f0c20;color:#fff;padding:20px 0 22px}
+.shelf{background:#2a0710;color:#fff;padding:20px 0 22px}
 .head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 var(--gr) 12px var(--g)}
 .head div{display:flex;gap:8px}.head button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff80;background:none;font-size:20px}
 #now{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--gr) 6px var(--g);scroll-padding-left:var(--g);scrollbar-width:none}
@@ -74,8 +75,9 @@ dl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 10px;margin:16
 .open .tm{font-size:15px;font-weight:600;color:var(--ink)}.more{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 html{overscroll-behavior-y:contain}#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) - 48px);width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;box-shadow:0 2px 10px #0005;z-index:9;display:grid;place-items:center;opacity:0;pointer-events:none}
 #ptr i{width:22px;height:22px;border-radius:50%;border:3px solid #b3122b;border-top-color:transparent}#ptr.go i{animation:sp .7s linear infinite}@keyframes sp{to{rotate:360deg}}
+@media(min-width:1378px){.head,#now,main{padding-left:0;padding-right:0}#now{scroll-padding-left:0}}
 </style></head><body><div id="ptr" aria-hidden="true"><i></i></div>
-<header><div class="w"><h1>Movie releases</h1><p id="sum">Now playing through December 2027</p></div></header>
+<header><i class="beam" aria-hidden="true"></i><i class="lamp" aria-hidden="true"></i><div class="w"><h1>Moving Pictures</h1><p id="sum">Now playing through December 2027</p></div></header>
 <div class="shelf"><div class="w"><div class="head"><h2>Biggest in theaters</h2><div><button id="pv" aria-label="Previous films">‹</button><button id="nx" aria-label="More films">›</button></div></div><div id="now" tabindex="0" aria-label="Films in the most theaters"></div></div></div>
 <nav><div class="w"><div class="tabs" id="tabs"><button data-v="now">Now</button><button data-v="local">Local</button><button data-v="date">Date</button><button data-v="genre">Genre</button><button data-v="score">Score</button><button data-v="saved">Saved</button></div>
 <div class="find"><input id="q" type="search" placeholder="Title, actor, director" aria-label="Search films"><select id="gen" aria-label="Filter by genre"></select></div></div></nav>
@@ -156,7 +158,7 @@ const rec=M.filter(m=>m.th&&days(m.date)<=0).sort((a,b)=>b.n-a.n).slice(0,12);
 if(rec.length)$('#now').innerHTML=rec.map(m=>`<button data-o="${m.i}">${art(m)}<b>${E(m.t)}</b><small>${fmt(m.date,{month:'short',day:'numeric'})}</small>${sc(m)}</button>`).join('');else $('.shelf').hidden=true;
 const go=d=>$('#now').scrollBy({left:d*300,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 $('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);$('#now').onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();go(e.key=='ArrowRight'?1:-1)}};
-const cnt=M.filter(m=>!m.local&&days(m.date)>=0).length;$('#sum').textContent=`${cnt} films on the way, through December 2027`;
+const cnt=M.filter(m=>!m.local&&days(m.date)>=0).length;$('#sum').textContent=`${cnt} films on the way, through 2027`;
 draw();
 // Phones can hold an old copy of the page. Compare builds and fetch the new one when they differ.
 const BUILD='BUILD_ID',fresh=()=>fetch('./',{cache:'reload'}).catch(()=>{}).then(()=>location.reload());
