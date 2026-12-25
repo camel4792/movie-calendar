@@ -6,7 +6,7 @@ on:
     - cron: '50 12 * * *'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -23,7 +23,14 @@ jobs:
         run: node posters.mjs
         env:
           TMDB_KEY: ${{ secrets.TMDB_KEY }}
-      - run: mkdir site && cp -r index.html movies.txt theaters.json posters.json manifest.webmanifest icons site/ && python3 stamp.py
+      - run: mkdir site && cp -r index.html movies.txt theaters.json posters.json streaming.json manifest.webmanifest icons site/ && python3 stamp.py
+      # Leaves the streaming list on its own branch, where build_artifact.py picks it up.
+      - continue-on-error: true
+        run: |
+          [ "$(wc -c < streaming.json)" -gt 5 ] || exit 0
+          mkdir /tmp/data && cp streaming.json /tmp/data/ && cd /tmp/data
+          git init -q -b data && git add . && git -c user.name=github-actions -c user.email=actions@users.noreply.github.com commit -qm "Streaming list"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" data
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
