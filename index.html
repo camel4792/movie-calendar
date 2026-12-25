@@ -230,8 +230,8 @@ if(rec.length){const d=pd(b.friday),z=new Date(d);z.setDate(z.getDate()+2);$('#w
 const go=d=>$('#now').scrollBy({left:d*300,behavior:calm?'auto':'smooth'});
 $('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);$('#now').onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();go(e.key=='ArrowRight'?1:-1)}};
 use(await get('no-cache'));top();draw();
-// Phones can hold an old copy of the page, even after a new one is out. version.txt has the page's build and the date the data was checked.
-const BUILD='BUILD_ID',fresh=()=>fetch('./',{cache:'reload'}).catch(()=>{}).then(()=>location.reload());
+// Phones can hold an old copy of the page, even after a new one is out. So can GitHub's servers, for a few minutes, so stamp.py also publishes each version as app-<build>.html. The address is put back to ./ after, since that file goes away with the next version. version.txt has the page's build and the date the data was checked.
+const BUILD='BUILD_ID',fresh=async()=>{const v=(sessionStorage.up||'').split(' ')[0],u='app-'+v.slice(0,8)+'.html';try{const r=await fetch(u,{cache:'reload'});if(r.ok&&(await r.text()).includes("BUILD='"+v)){location.replace(u);return true}}catch{}return false};if(/\/app-\w+\.html$/.test(location.pathname))history.replaceState(null,'','./');
 const stale=()=>fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const [v,d]=t.trim().split('\n');if(!/^[0-9a-f]{40}$/.test(v))return false;if(d)$('#chk').textContent=d;if(v==BUILD){sessionStorage.removeItem('up');return false}const [u,at]=(sessionStorage.up||'').split(' ');if(u==v&&Date.now()-at<45e3)return false;sessionStorage.up=v+' '+Date.now();return true}).catch(()=>false);
 {const P=$('#ptr'),page=$('#page'),H=76+(parseFloat(getComputedStyle(P).paddingTop)||0),wait=t=>new Promise(r=>setTimeout(r,t));let y0=null,x0=0,p=0,pulling=false,busy=false,away=0;
 const say=t=>{const e=P.lastElementChild;if(e.textContent!=t)e.textContent=t};
@@ -240,7 +240,7 @@ const slide=async v=>{page.classList.add('slide');page.getBoundingClientRect();p
 const shut=async()=>{await slide(0);P.className='';P.firstElementChild.style.transform=''};
 const update=async()=>{busy=true;P.className='on spin';P.firstElementChild.style.transform='';say('Updating');
  const [ok]=await Promise.all([(async()=>{try{const [d,old]=await Promise.all([get('no-store'),stale()]);if(old)return'new';use(d);return'yes'}catch{return''}})(),slide(H).then(()=>wait(700))]);
- if(ok=='new'){try{sessionStorage.shelf=1}catch{}fresh();return}
+ if(ok=='new'){try{sessionStorage.shelf=1}catch{}if(await fresh())return;try{delete sessionStorage.shelf}catch{}}
  if(ok){top();draw()}P.className='on';say(ok?'Up to date':"Couldn't update. Try again.");await wait(ok?450:1400);await shut();busy=false};
 addEventListener('touchstart',e=>{pulling=false;y0=!busy&&scrollY<=0&&e.touches.length==1&&!$('#dlg').open?e.touches[0].clientY:null;x0=e.touches[0].clientX},{passive:true});
 addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0;
