@@ -221,7 +221,7 @@ $('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);$('#now').onkeydown=e=>{i
 use(await get('no-cache'));top();draw();
 // Phones can hold an old copy of the page. version.txt has the page's build and the date the data was checked.
 const BUILD='BUILD_ID',fresh=()=>fetch('./',{cache:'reload'}).catch(()=>{}).then(()=>location.reload());
-const stale=()=>fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const [v,d]=t.trim().split('\n');if(!/^[0-9a-f]{40}$/.test(v))return false;if(d)$('#chk').textContent=d;if(v==BUILD)return false;const [u,at]=(sessionStorage.up||'').split(' ');if(u==v&&Date.now()-at<45e3)return false;sessionStorage.up=v+' '+Date.now();return true}).catch(()=>false);
+const stale=()=>fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const [v,d]=t.trim().split('\n');if(!/^[0-9a-f]{40}$/.test(v))return false;if(d)$('#chk').textContent=d;if(v==BUILD){sessionStorage.removeItem('up');return false}const [u,at]=(sessionStorage.up||'').split(' ');if(u==v&&Date.now()-at<45e3)return false;sessionStorage.up=v+' '+Date.now();return true}).catch(()=>false);
 {const P=$('#ptr'),page=$('#page'),H=76+(parseFloat(getComputedStyle(P).paddingTop)||0),wait=t=>new Promise(r=>setTimeout(r,t));let y0=null,x0=0,p=0,pulling=false,busy=false,away=0;
 const say=t=>{const e=P.lastElementChild;if(e.textContent!=t)e.textContent=t};
 const put=v=>{page.style.transform=v?`translateY(${v}px)`:''};
