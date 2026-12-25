@@ -34,15 +34,16 @@ title=re.search(r'<title>.*?</title>',s)[0]
 font=re.search(r'<link rel="stylesheet"[^>]*fonts\.googleapis[^>]*>',s)[0]
 style=re.search(r'<style>.*?</style>',s,re.S)[0]
 s=s[s.index('<body>')+6:s.rindex('</body>')].strip()
-sub(r'<div id="ptr".*?</div>','')
-sub(r"const \[txt,pj,T\]=await Promise\.all\(\[.*?\]\);\n","const txt=$('#data').textContent,pj={},T=JSON.parse($('#theaters').textContent);\n")
+sub(r'<div id="ptr".*?</div><div id="page"><script>.*?</script>','<div id="page">')
+sub(r"const get=async mode=>.*?(?=function use)","")
+sub(r"use\(await get\('no-cache'\)\)","use([$('#data').textContent,{},JSON.parse($('#theaters').textContent)])")
 sub(r"// Phones can hold an old copy.*?(?=document\.addEventListener\('error')",'''(async()=>{try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const id=await user?.id();if(!db||!id)return;
  col=db.collection('data/users/'+id);
  col.onSnapshot(s=>{if(s.metadata?.fromCache)return;saved=new Set(s.docs.filter(d=>d.data().saved).map(d=>d.id));keep();sync()},()=>{})}catch{}})();
 ''')
 sub(r'<p>Posters from .*?</p>','<p>Tile art is illustrative, not the official posters.</p>')
 sub(r'<script type="module">','<script id="data" type="text/plain">\n'+txt+'\n</script>\n<script id="theaters" type="application/json">'+json.dumps(L,ensure_ascii=False).replace('<','\\u003c')+'</script>\n<script type="module">')
-assert 'BUILD' not in s and 'fetch(' not in s and 'reload(' not in s
+assert 'BUILD' not in s and 'get(' not in s.replace('.get(','') and 'fetch(' not in s and 'reload(' not in s
 meta='<meta name="claude:search" content="A phone-friendly movie calendar called Moving Pictures. See what is playing in theaters now, what is on at three New Orleans theaters, and releases through December 2027. Browse by date, genre or score, compare Tomatometer, Popcornmeter and Metascore, search titles and cast, tap a film for plot, cast and director, and save films. Illustrated poster tiles under a projector beam on dark wine red. Also: upcoming movies list, film release schedule.">\n<meta name="claude:viewport-fit-sides" content="cover">'
 open(sys.argv[1],'w',encoding='utf-8').write('\n'.join([title,meta,font,style,s])+'\n')
 print(len(rows),'films and local listings OK; Claude version written')

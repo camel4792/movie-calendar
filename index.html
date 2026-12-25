@@ -73,28 +73,29 @@ dl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 10px;margin:16
 .art.has{height:min(380px,48dvh)}.art .pic{height:100%}.art .pic img{object-fit:contain}
 .loc{color:var(--soft);font-size:14px;margin:0}.days{display:flex;gap:8px;overflow-x:auto;padding:20px 0 2px;scrollbar-width:none}.days button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:none;font-weight:600}.days [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .open .tm{font-size:15px;font-weight:600;color:var(--ink)}.more{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-html{overscroll-behavior-y:contain}#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) - 48px);width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;box-shadow:0 2px 10px #0005;z-index:9;display:grid;place-items:center;opacity:0;pointer-events:none}
-#ptr i{width:22px;height:22px;border-radius:50%;border:3px solid #b3122b;border-top-color:transparent}#ptr.go i{animation:sp .7s linear infinite}@keyframes sp{to{rotate:360deg}}
+html{overscroll-behavior-y:none;background:var(--bg)}#ptr{position:absolute;inset:0 0 auto;height:calc(env(safe-area-inset-top,0px) + 150px);padding:env(safe-area-inset-top,0px) 0 74px;background:#14030a;color:#ffe2b8;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:600;font-size:15px;visibility:hidden}
+#ptr svg{width:34px;height:34px}#ptr.on{visibility:visible}#ptr.spin svg{animation:sp 1.1s linear infinite}#page{position:relative;background:var(--bg)}#page.slide{transition:transform .38s cubic-bezier(.22,.8,.3,1)}@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#page.slide{transition:none}#ptr.spin svg{animation:none}}
 @media(min-width:1378px){.head,#now,main{padding-left:0;padding-right:0}#now{scroll-padding-left:0}}
-</style></head><body><div id="ptr" aria-hidden="true"><i></i></div>
+</style></head><body><div id="ptr" role="status"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ffe2b8"/><g fill="#14030a"><circle cx="20" cy="9.5" r="4.2"/><circle cx="30" cy="16.8" r="4.2"/><circle cx="26.2" cy="28.5" r="4.2"/><circle cx="13.8" cy="28.5" r="4.2"/><circle cx="10" cy="16.8" r="4.2"/><circle cx="20" cy="20" r="2.4"/></g></svg><span></span></div><div id="page"><script>/* Reopen the shelf after a page update so the slide is not interrupted. */try{if(sessionStorage.shelf){document.querySelector('#ptr').className='on spin';document.querySelector('#ptr span').textContent='Updating';document.querySelector('#page').style.transform='translateY(76px)'}}catch{}</script>
 <header><i class="beam" aria-hidden="true"></i><i class="lamp" aria-hidden="true"></i><div class="w"><h1>Moving Pictures</h1><p id="sum">Now playing through December 2027</p></div></header>
 <div class="shelf"><div class="w"><div class="head"><h2>Biggest in theaters</h2><div><button id="pv" aria-label="Previous films">‹</button><button id="nx" aria-label="More films">›</button></div></div><div id="now" tabindex="0" aria-label="Films in the most theaters"></div></div></div>
 <nav><div class="w"><div class="tabs" id="tabs"><button data-v="now">Now</button><button data-v="local">Local</button><button data-v="date">Date</button><button data-v="genre">Genre</button><button data-v="score">Score</button><button data-v="saved">Saved</button></div>
 <div class="find"><input id="q" type="search" placeholder="Title, actor, director" aria-label="Search films"><select id="gen" aria-label="Filter by genre"></select></div></div></nav>
 <main class="w" id="list"></main>
-<footer><div class="w"><p>Dates and scores checked December 24, 2026. US releases; dates move often, especially from summer onward. The tomato is the Rotten Tomatoes critics score (share of positive reviews), the popcorn is its audience score, and the square is the Metacritic Metascore (weighted average review, out of 100). Theater counts are US and Canada totals from the latest weekend chart or opening-day bookings, so a film in select theaters may not be near you. A gray icon means under 60%. Scores usually appear in the days before opening.</p><p>Local showtimes: <a href="https://www.thebroadtheater.com/now-playing/">The Broad Theater</a>, <a href="https://www.cinemaclock.com/new-orleans-la/movie-theaters">Cinema Clock</a>. Other sources: <a href="https://www.the-numbers.com/weekend-box-office-chart">The Numbers</a>, <a href="https://www.rottentomatoes.com/browse/movies_in_theaters">Rotten Tomatoes</a>, <a href="https://www.metacritic.com/browse/movie/?releaseType=in-theaters">Metacritic</a>, <a href="https://en.wikipedia.org/wiki/List_of_American_films_of_2027">Wikipedia</a>, <a href="https://www.movieinsider.com/movies/summer/2027">Movie Insider</a>, <a href="https://total-cinema.com/movies/2027/">Total Cinema</a>.</p><p>Posters from <a href="https://www.themoviedb.org/">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB. Films without a poster show an original drawing. Saved films stay in this browser only.</p></div></footer>
+<footer><div class="w"><p><span id="chk">Dates and scores checked December 24, 2026.</span> US releases; dates move often, especially from summer onward. The tomato is the Rotten Tomatoes critics score (share of positive reviews), the popcorn is its audience score, and the square is the Metacritic Metascore (weighted average review, out of 100). Theater counts are US and Canada totals from the latest weekend chart or opening-day bookings, so a film in select theaters may not be near you. A gray icon means under 60%. Scores usually appear in the days before opening.</p><p>Local showtimes: <a href="https://www.thebroadtheater.com/now-playing/">The Broad Theater</a>, <a href="https://www.cinemaclock.com/new-orleans-la/movie-theaters">Cinema Clock</a>. Other sources: <a href="https://www.the-numbers.com/weekend-box-office-chart">The Numbers</a>, <a href="https://www.rottentomatoes.com/browse/movies_in_theaters">Rotten Tomatoes</a>, <a href="https://www.metacritic.com/browse/movie/?releaseType=in-theaters">Metacritic</a>, <a href="https://en.wikipedia.org/wiki/List_of_American_films_of_2027">Wikipedia</a>, <a href="https://www.movieinsider.com/movies/summer/2027">Movie Insider</a>, <a href="https://total-cinema.com/movies/2027/">Total Cinema</a>.</p><p>Posters from <a href="https://www.themoviedb.org/">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB. Films without a poster show an original drawing. Saved films stay in this browser only.</p></div></footer></div>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <script type="module">
 try{
 const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // base, deep, light
 const G={Action:['#d9480f','#8a2606','#ffc078'],Superhero:['#1c4fd1','#0c2a80','#ffd43b'],'Sci-fi':['#0b7285','#063c4a','#9be7ee'],Fantasy:['#2b8a57','#124a30','#f3e08a'],Horror:['#3a1224','#16060d','#e5383b'],Thriller:['#37474f','#172026','#ffb3a7'],Comedy:['#d99100','#8f5500','#fff0b8'],Romance:['#d6336c','#831843','#ffc9d9'],Drama:['#7a4b3a','#3d2119','#f2c9a5'],Animation:['#7b3fc4','#431b78','#8ce99a']};
-const [txt,pj,T]=await Promise.all([fetch('movies.txt',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('posters.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})),fetch('theaters.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({theaters:[],films:[]}))]);
-const M=txt.trim().split('\n').concat(T.films.map(l=>'~'+l)).map((l,i)=>{const local=l[0]=='~',yr=local?l.slice(1).split('|')[0]:'';if(local)l=(yr||'1900')+'-01-01'+l.slice(l.indexOf('|'));const [d,t,g,w,dir,cast,plot,c,a,note,ms,th]=l.split('|'),[y,m,n]=d.split('-').map(Number);
- return{i,local,yr,d,t,g:g.split(','),w:w||'',dir,cast,plot,c:c?+c:null,a:a?+a:null,ms:ms?+ms:null,th:th||"",n:+th||0,note,date:new Date(y,m-1,n),id:t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}});
-const n0=new Date(),today=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate());
+let M,T,P0={},today,day0;
+const get=async mode=>{const f=n=>fetch(n,{cache:mode}).then(r=>{if(!r.ok)throw 0;return n.endsWith('txt')?r.text():r.json()});
+ return Promise.all([f('movies.txt'),f('posters.json').catch(()=>P0),f('theaters.json').catch(()=>T||{theaters:[],films:[]})])};
+function use([txt,pj,t]){const n0=new Date();today=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate());day0=iso(today);P0=pj;T=t;M=txt.trim().split('\n').concat(T.films.map(l=>'~'+l)).map((l,i)=>{const local=l[0]=='~',yr=local?l.slice(1).split('|')[0]:'';if(local)l=(yr||'1900')+'-01-01'+l.slice(l.indexOf('|'));const [d,t,g,w,dir,cast,plot,c,a,note,ms,th]=l.split('|'),[y,m,n]=d.split('-').map(Number);
+ return{i,local,yr,d,t,g:g.split(','),w:w||'',dir,cast,plot,c:c?+c:null,a:a?+a:null,ms:ms?+ms:null,th:th||"",n:+th||0,note,date:new Date(y,m-1,n),id:t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}})}
 const fmt=(d,o)=>d.toLocaleDateString('en-US',o),days=d=>Math.round((d-today)/864e5);
-let P0=pj;
 function art(m,wide){const p=P0[m.id];return p?`<span class="pic" data-i="${m.i}" data-w="${wide?1:''}" style="background:${G[m.g[0]][1]}"><img loading="lazy" alt="" src="https://image.tmdb.org/t/p/${wide?'w500':'w342'}${E(p)}"></span>`:draw0(m,wide)}
 function draw0(m,wide){const [b,k,l]=G[m.g[0]],h=[...m.t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),r=n=>(h>>>n)%30,x=r(2),y=r(7),f=h&1;
  const P={
@@ -120,7 +121,7 @@ const row=(m,dt)=>`<div class="row"><button class="open" data-o="${m.i}">${art(m
 const grid=(a,dt)=>`<div class="grid">${a.map(m=>row(m,dt)).join('')}</div>`;
 const by=(a,f)=>{const o=new Map;a.forEach(m=>{const k=f(m);o.has(k)?o.get(k).push(m):o.set(k,[m])});return[...o]};
 const dates=a=>by(a,m=>fmt(m.date,{month:'long',year:'numeric'})).map(([k,v])=>`<section><h2>${k}</h2>${by(v,m=>+m.date).map(([d,x])=>{const n=days(x[0].date);return`<h3>${fmt(x[0].date,{weekday:'long',month:'long',day:'numeric'})}${n==0?', today':n==1?', tomorrow':''}</h3>${grid(x)}`}).join('')}</section>`).join('');
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),day0=iso(today),pd=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),pd=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)};
 const film=t=>{const k=M.find(m=>m.t==t);return k},lrow=(x,line)=>{const m=film(x.t);return m?`<div class="row"><button class="open" data-o="${m.i}">${art(m)}<span><b>${E(m.t)}</b><small>${E([m.yr&&m.local?m.yr:'',m.g.join(', ')].filter(Boolean).join(' · '))}</small><small class="tm">${line}</small>${sc(m)}</span></button>${star(m)}</div>`:''};
 function local(fit){if(!T.theaters.length)return'<p class="empty">Local listings did not load. Pull down to try again.</p>';
  const ok=x=>{const m=film(x.t);return m&&fit(m)},ds=[...new Set(T.theaters.flatMap(t=>t.now.flatMap(x=>Object.keys(x.times))))].filter(d=>d>=day0).sort().slice(0,8);
@@ -130,6 +131,7 @@ function local(fit){if(!T.theaters.length)return'<p class="empty">Local listings
   const timed=t.now.some(x=>Object.keys(x.times).length),a=t.now.filter(ok).filter(x=>x.times[S.d]||!Object.keys(x.times).length),s=t.soon.filter(ok).filter(x=>x.d>=day0),
    later=t.now.filter(ok).filter(x=>!x.times[S.d]&&Object.keys(x.times).some(d=>d>S.d));
   return`<section><h2>${E(t.name)}</h2><p class="loc">${E(t.address)}</p>${a.length?`<div class="grid">${a.map(x=>lrow(x,x.times[S.d]?E(x.times[S.d]):'Now playing')).join('')}</div>`:`<p class="loc" style="padding-top:12px">No times listed for ${lab(S.d)}.</p>`}${later.length||s.length?`<h3>Coming up</h3><div class="grid">${later.map(x=>{const d=Object.keys(x.times).filter(d=>d>S.d).sort()[0];return lrow(x,lab(d)+', '+E(x.times[d]))}).join('')}${s.map(x=>lrow(x,(x.d==day0?'Today':fmt(pd(x.d),{weekday:'short',month:'short',day:'numeric'}))+(x.note?', '+E(x.note):''))).join('')}</div>`:''}<a class="more" target="_blank" rel="noopener" href="${E(t.url)}">${timed?'Tickets and full schedule':'Showtimes and tickets'}</a></section>`}).join('')+`<p class="loc" style="padding-top:20px">Checked ${fmt(pd(T.checked),{month:'long',day:'numeric'})}. Times are afternoon and evening unless marked AM. They can change, so confirm on the theater's site.</p>`}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function draw(){
  const q=S.q.toLowerCase(),fit=m=>(!S.g||m.g.includes(S.g))&&(!q||(m.t+m.cast+m.dir).toLowerCase().includes(q)),hit=M.filter(m=>!m.local&&fit(m));
  const up=hit.filter(m=>days(m.date)>=0);let h='';
@@ -140,8 +142,10 @@ function draw(){
  if(S.v=='score'){const a=hit.filter(m=>m[S.k]!=null).sort((a,b)=>b[S.k]-a[S.k]||a.date-b.date);h=`<div class="sort" role="group" aria-label="Rank by">${[['c','Critics'],['a','Audience'],['ms','Metascore']].map(([k,n])=>`<button data-k="${k}" aria-pressed="${S.k==k}">${n}</button>`).join('')}</div>`+(a.length?`<section><h2>Highest first</h2>${grid(a,1)}</section>`:'<p class="empty">No scored films match.</p>')}
  if(S.v=='saved'){const e=M.filter(m=>m.local&&fit(m)&&saved.has(m.id));h=dates(hit.filter(m=>saved.has(m.id)))+(e.length?`<section><h2>Local screenings</h2>${grid(e)}</section>`:'')}
  if(S.v=='local')h=local(fit);
+ const x0=$('.days')?.scrollLeft||0;
  $('#list').innerHTML=h||`<p class="empty">${S.v=='saved'&&!saved.size?'Tap the bookmark beside any film to keep it here.':'No films match. Try a different search or genre.'}</p>`;
- document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==S.v))}
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==S.v));
+ const D=$('.days');if(D){D.scrollLeft=x0;const c=D.querySelector('[aria-pressed=true]');if(c)D.scrollTo({left:c.offsetLeft-D.offsetLeft-(D.clientWidth-c.offsetWidth)/2,behavior:calm?'auto':'smooth'})}}
 function toggle(id){const on=!saved.has(id);on?saved.add(id):saved.delete(id);keep();sync();
  if(col)(on?col.doc(id).set({saved:true}):col.doc(id).delete()).catch(()=>{})}
 function sync(){document.querySelectorAll('[data-s]').forEach(b=>{const on=saved.has(b.dataset.s);b.setAttribute('aria-pressed',on);if(b.id=='keep')b.textContent=on?'Saved':'Save film'});if(S.v=='saved')draw()}
@@ -150,26 +154,38 @@ function show(m){const nx=new Date(m.date);nx.setDate(nx.getDate()+1);const ymd=
  $('#dlg').innerHTML=`<div class="art ${P0[m.id]?'has':''}">${art(m,1)}<button id="x" aria-label="Close">×</button></div><div class="info"><h2 id="dt" tabindex="-1" autofocus>${E(m.t)}</h2><p class="when">${m.local?(m.yr||'Special screening'):fmt(m.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}${n>1?`, in ${n} days`:n==1?', tomorrow':n==0?', today':''}</p><div class="tags">${m.g.map(g=>`<span style="background:${g=='Comedy'?G[g][1]:G[g][0]}">${g}</span>`).join('')}</div><p>${E(m.plot)}</p>${m.c!=null?bar('Tomatometer',m.c):''}${m.a!=null?bar('Popcornmeter',m.a):''}${m.ms!=null?bar('Metascore',m.ms,''):''}${m.local?'':m.c==null&&m.ms==null?'<p class="note">No scores yet.</p>':m.a==null?`<p class="note">${n>=0?'Audience score comes after opening.':'No audience score found.'}</p>`:''}<dl>${m.dir?`<dt>Director</dt><dd>${E(m.dir)}</dd>`:''}<dt>Cast</dt><dd>${E(m.cast)}</dd>${m.w?`<dt>From</dt><dd>${E(m.w)}</dd>`:''}${(l=>l.length?`<dt>Local</dt><dd>${l.map(E).join('<br>')}</dd>`:'')(T.theaters.filter(t=>[...t.now,...t.soon].some(x=>x.t==m.t)).map(t=>t.name))}${m.th?`<dt>Playing in</dt><dd>${where(m)}</dd>`:''}</dl>${m.note?`<p class="note">${E(m.note)}</p>`:''}<div class="acts"><button id="keep" data-s="${m.id}">${saved.has(m.id)?'Saved':'Save film'}</button><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${u(m.t+' '+(m.local?m.yr:m.date.getFullYear())+' trailer')}">Find trailer</a><a target="_blank" rel="noopener" href="https://www.rottentomatoes.com/search?search=${u(m.t)}">Rotten Tomatoes</a>${m.th&&n<7?`<a target="_blank" rel="noopener" href="https://www.fandango.com/search?q=${u(m.t)}">Showtimes</a>`:''}${n>=0?`<a target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=${u(m.t+' opens')}&amp;dates=${ymd(m.date)}/${ymd(nx)}">Add to calendar</a>`:''}</div></div>`;
  $('#dlg').showModal();$('#dlg').scrollTop=0}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-s]'),o=e.target.closest('[data-o]'),v=e.target.closest('[data-v]');
- if(s)toggle(s.dataset.s);else if(e.target.closest('[data-d]')){S.d=e.target.closest('[data-d]').dataset.d;draw()}else if(e.target.closest('[data-k]')){S.k=e.target.closest('[data-k]').dataset.k;draw()}else if(o)show(M[o.dataset.o]);else if(v){S.v=v.dataset.v;keep();draw();const y=$('nav').previousElementSibling.getBoundingClientRect().bottom+scrollY;if(scrollY>y)scrollTo(0,y)}
+ if(s)toggle(s.dataset.s);else if(e.target.closest('[data-d]')){S.d=e.target.closest('[data-d]').dataset.d;draw();$('.days [aria-pressed=true]')?.focus({preventScroll:true})}else if(e.target.closest('[data-k]')){S.k=e.target.closest('[data-k]').dataset.k;draw()}else if(o)show(M[o.dataset.o]);else if(v){S.v=v.dataset.v;keep();draw();const y=$('nav').previousElementSibling.getBoundingClientRect().bottom+scrollY;if(scrollY>y)scrollTo(0,y)}
  else if(e.target.id=='x'||e.target==$('#dlg'))$('#dlg').close()});
 $('#gen').innerHTML='<option value="">All genres</option>'+Object.keys(G).map(g=>`<option>${g}</option>`).join('');
 $('#gen').onchange=e=>{S.g=e.target.value;draw()};$('#q').oninput=e=>{S.q=e.target.value.trim();draw()};
-const rec=M.filter(m=>m.th&&days(m.date)<=0).sort((a,b)=>b.n-a.n).slice(0,12);
-if(rec.length)$('#now').innerHTML=rec.map(m=>`<button data-o="${m.i}">${art(m)}<b>${E(m.t)}</b><small>${fmt(m.date,{month:'short',day:'numeric'})}</small>${sc(m)}</button>`).join('');else $('.shelf').hidden=true;
-const go=d=>$('#now').scrollBy({left:d*300,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+function top(){const rec=M.filter(m=>m.th&&days(m.date)<=0).sort((a,b)=>b.n-a.n).slice(0,12);
+if(rec.length)$('#now').innerHTML=rec.map(m=>`<button data-o="${m.i}">${art(m)}<b>${E(m.t)}</b><small>${fmt(m.date,{month:'short',day:'numeric'})}</small>${sc(m)}</button>`).join('');$('.shelf').hidden=!rec.length;
+ const cnt=M.filter(m=>!m.local&&days(m.date)>=0).length;$('#sum').textContent=`${cnt} films on the way, through 2027`}
+const go=d=>$('#now').scrollBy({left:d*300,behavior:calm?'auto':'smooth'});
 $('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);$('#now').onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();go(e.key=='ArrowRight'?1:-1)}};
-const cnt=M.filter(m=>!m.local&&days(m.date)>=0).length;$('#sum').textContent=`${cnt} films on the way, through 2027`;
-draw();
-// Phones can hold an old copy of the page. Compare builds and fetch the new one when they differ.
+use(await get('no-cache'));top();draw();
+// Phones can hold an old copy of the page. version.txt has the page's build and the date the data was checked.
 const BUILD='BUILD_ID',fresh=()=>fetch('./',{cache:'reload'}).catch(()=>{}).then(()=>location.reload());
-const check=()=>fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!/^[0-9a-f]{40}$/.test(v)||v==BUILD||$('#dlg').open)return;try{if(sessionStorage.up==v)return;sessionStorage.up=v}catch{return}fresh()}).catch(()=>{});
-{const P=$('#ptr'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let y0=null,x0=0,p=0,away=0;
-const put=v=>{P.style.opacity=Math.min(1,v/50);P.style.transform=`translateY(${v}px)`;if(!still)P.firstChild.style.rotate=v*4+'deg'};
-const go=()=>{P.classList.add('go');put(80);fresh()};
-addEventListener('touchstart',e=>{y0=scrollY<=0&&e.touches.length==1&&!$('#dlg').open?e.touches[0].clientY:null;x0=e.touches[0].clientX;p=0},{passive:true});
-addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0;if(p==0&&Math.abs(e.touches[0].clientX-x0)>Math.abs(d)){y0=null;return}p=scrollY<=0&&d>0?Math.min(100,d*.5):0;put(p)},{passive:true});
-addEventListener('touchend',()=>{if(y0==null)return;y0=null;p>=70?go():put(0)});addEventListener('touchcancel',()=>{y0=null;put(0)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>36e5)fresh();else check()});check()}
+const stale=()=>fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const [v,d]=t.trim().split('\n');if(!/^[0-9a-f]{40}$/.test(v))return false;if(d)$('#chk').textContent=d;if(v==BUILD)return false;if(sessionStorage.up==v)return false;sessionStorage.up=v;return true}).catch(()=>false);
+{const P=$('#ptr'),page=$('#page'),H=76,wait=t=>new Promise(r=>setTimeout(r,t));let y0=null,x0=0,p=0,pulling=false,busy=false,away=0;
+const say=t=>{const e=P.lastElementChild;if(e.textContent!=t)e.textContent=t};
+const put=v=>{page.style.transform=v?`translateY(${v}px)`:''};
+const slide=async v=>{page.classList.add('slide');page.getBoundingClientRect();put(v);await wait(calm?0:400);page.classList.remove('slide')};
+const shut=async()=>{await slide(0);P.className='';P.firstElementChild.style.transform=''};
+const update=async()=>{busy=true;P.className='on spin';P.firstElementChild.style.transform='';say('Updating');
+ const [ok]=await Promise.all([(async()=>{try{const [d,old]=await Promise.all([get('no-store'),stale()]);if(old)return'new';use(d);return'yes'}catch{return''}})(),slide(H).then(()=>wait(700))]);
+ if(ok=='new'){try{sessionStorage.shelf=1}catch{}fresh();return}
+ if(ok){top();draw()}P.className='on';say(ok?'Up to date':"Couldn't update. Try again.");await wait(ok?450:1400);await shut();busy=false};
+addEventListener('touchstart',e=>{pulling=false;y0=!busy&&scrollY<=0&&e.touches.length==1&&!$('#dlg').open?e.touches[0].clientY:null;x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0;
+ if(!pulling){if(d<=0||Math.abs(e.touches[0].clientX-x0)>d||scrollY>0){y0=null;return}pulling=true;P.className='on'}
+ if(e.cancelable)e.preventDefault();p=d<=0?0:Math.round(130*(1-Math.exp(-d/190)));put(p);if(!calm)P.firstElementChild.style.transform=`rotate(${p*3}deg)`;say(p>=H*.85?'Release to update':'Pull to update')},{passive:false});
+const end=ok=>{if(y0==null)return;y0=null;if(!pulling)return;pulling=false;ok&&p>=H*.85?update():shut()};
+addEventListener('touchend',()=>end(true));addEventListener('touchcancel',()=>end(false));
+let back=false;try{back=sessionStorage.shelf;delete sessionStorage.shelf}catch{}
+if(back){busy=true;P.className='on';say('Up to date');wait(450).then(shut).then(()=>{busy=false})}
+const quiet=async()=>{if(await stale()){if(!busy&&!$('#dlg').open)fresh();return true}};
+document.addEventListener('visibilitychange',async()=>{if(document.hidden){away=Date.now();return}if(busy||await quiet())return;if(away&&Date.now()-away>36e5&&!$('#dlg').open)get('no-store').then(d=>{use(d);top();draw()}).catch(()=>{})});quiet()}
 document.addEventListener('error',e=>{const p=e.target.closest?.('.pic');if(p)p.outerHTML=draw0(M[p.dataset.i],p.dataset.w)},true);
 }catch(e){console.error(e);document.querySelector('#list').innerHTML='<p class="empty">The movie list did not load. Please refresh.</p>'}
 </script>
