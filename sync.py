@@ -37,7 +37,7 @@ function draw0(m,wide){''')
     j=b.rindex('}\n</script>');b=b[:j]+"}catch(e){console.error(e);document.querySelector('#list').innerHTML='<p class=\"empty\">The movie list did not load. Please refresh.</p>'}\n</script>"+b[j+len('}\n</script>'):]
     foot='<p>Posters from <a href="https://www.themoviedb.org/">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB. Films without a poster show an original drawing. Saved films stay in this browser only.</p></div></footer>'
     body=R(body,'</div></footer>',foot);body=body.replace(' Tile art is illustrative, not the official posters.','')
-    open('index.html','w').write('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">\n'+head.replace('<style>\n','<style>\nbody{margin:0}[hidden]{display:none!important}\n',1)+'</head><body>'+body+b.strip()+'\n</body></html>\n')
+    open('index.html','w').write('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Movies"><meta name="theme-color" content="#8f0c20">\n'+head.replace('<style>\n','<style>\nbody{margin:0}[hidden]{display:none!important}\n',1)+'</head><body>'+body+b.strip()+'\n</body></html>\n')
 
 
 try:
