@@ -213,5 +213,20 @@
   "|Inside the Yellow Cocoon Shell|Drama|||Cast not listed|After a fatal crash in Saigon, a man takes his sister-in-law's body and her young son home to rural Vietnam.",
   "|Gazelle|Drama|||Cast not listed|A Turkish music teacher seeking asylum in New York is cut off from his wife and daughter.",
   "1971|Harold and Maude|Comedy,Romance||Hal Ashby|Ruth Gordon, Bud Cort|A young man obsessed with death meets an older woman who teaches him to live."
- ]
+ ],
+ "box": {
+  "friday": "2026-12-18",
+  "films": [
+   ["Avengers: Doomsday", 365.3],
+   ["Dune: Part Three", 78.0],
+   ["The Hunger Games: Sunrise on the Reaping", 6.3],
+   ["Zero A.D.: The Birth of Christ", 3.3],
+   ["Focker In-Law", 2.7],
+   ["Hexed", 1.8],
+   ["Ebenezer", 1.5],
+   ["Violent Night 2", 0.8],
+   ["I Play Rocky", 0.4],
+   ["Club Kid", 0.3]
+  ]
+ }
 }

@@ -33,6 +33,10 @@ g=subprocess.run(['git','show','FETCH_HEAD:streaming.json'],capture_output=True,
 if g.returncode:print('NOTE: no streaming list found; built without it')
 home={k:{'u':v['u'],'s':[[n,''] for n,_ in v['s']],'r':[[n,''] for n,_ in v['r']]} for k,v in (json.loads(g.stdout) if not g.returncode else {}).items()}
 
+b=L['box'];assert re.fullmatch(D,b['friday']) and 1<=len(b['films'])<=10
+for t,g in b['films']:assert t in known and g>0,t
+assert [g for _,g in b['films']]==sorted((g for _,g in b['films']),reverse=True),'box office must be highest first'
+
 def sub(a,b,flags=re.S):
     global s
     s,n=re.subn(a,lambda m:b,s,flags=flags);assert n==1,(n,a)
@@ -50,6 +54,6 @@ sub(r"// Phones can hold an old copy.*?(?=document\.addEventListener\('error')",
 sub(r'<p>Posters and service logos from .*?</p>','<p>Tile art is illustrative. Streaming from <a href="https://www.justwatch.com/">JustWatch</a>, via TMDB.</p>')
 sub(r'<script type="module">','<script id="data" type="text/plain">\n'+txt+'\n</script>\n<script id="theaters" type="application/json">'+json.dumps(L,ensure_ascii=False).replace('<','\\u003c')+'</script>\n<script id="home" type="application/json">'+json.dumps(home,ensure_ascii=False).replace('<','\\u003c')+'</script>\n<script type="module">')
 assert 'BUILD' not in s and 'get(' not in s.replace('.get(','') and 'fetch(' not in s and 'reload(' not in s
-meta='<meta name="claude:search" content="A phone-friendly movie calendar called Moving Pictures. See what is playing in theaters now, what is on at three New Orleans theaters, and releases through December 2027. See which streaming services have a film. Browse by date, genre or score, compare Tomatometer, Popcornmeter and Metascore, search titles and cast, tap a film for plot, cast and director, save films, and rate the ones already out. Illustrated poster tiles under a projector beam on midnight blue. Also: upcoming movies list, film release schedule.">\n<meta name="claude:viewport-fit-sides" content="cover">'
+meta='<meta name="claude:search" content="A phone-friendly movie calendar called Moving Pictures. See the top weekend box office, what is playing in theaters now, what is on at three New Orleans theaters, and releases through December 2027. See which streaming services have a film. Browse by date, genre or score, compare Tomatometer, Popcornmeter and Metascore, search titles and cast, tap a film for plot, cast and director, save films, and rate the ones already out. Illustrated poster tiles under a projector beam on midnight blue. Also: upcoming movies list, film release schedule.">\n<meta name="claude:viewport-fit-sides" content="cover">'
 open(sys.argv[1],'w',encoding='utf-8').write('\n'.join([title,meta,font,style,s])+'\n')
 print(len(rows),'films and local listings OK; Claude version written')
