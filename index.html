@@ -68,7 +68,7 @@ dl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 10px;margin:16
 .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
 .acts>*{min-height:46px;display:grid;place-items:center;text-align:center;border-radius:10px;border:1px solid var(--line);background:none;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);padding:4px 8px}
 #keep{background:var(--red);color:#fff;border:0}
-.pic{position:relative;overflow:hidden;display:block;flex:none}.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic{background:#000;position:relative;overflow:hidden;display:block;flex:none}.pic img{width:100%;height:100%;object-fit:cover;display:block}
 .open>.pic,.open>svg{flex:0 0 68px!important;width:68px;height:102px;border-radius:6px}.open>span:last-child{flex:1}#now button>svg{height:207px}#now .pic{width:138px;height:207px;border-radius:8px;box-shadow:0 6px 0 #0003}
 .art.has{height:min(380px,48dvh)}.art .pic{height:100%}.art .pic img{object-fit:contain}
 .loc{color:var(--soft);font-size:14px;margin:0}.days{display:flex;gap:8px;overflow-x:auto;padding:20px 0 2px;scrollbar-width:none}.days button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:none;font-weight:600}.days [aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -109,7 +109,7 @@ const get=async mode=>{const f=n=>fetch(n,{cache:mode}).then(r=>{if(!r.ok)throw 
 function use([txt,pj,t,sj]){W0=sj;const n0=new Date();today=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate());day0=iso(today);P0=pj;T=t;M=txt.trim().split('\n').concat(T.films.map(l=>'~'+l)).map((l,i)=>{const local=l[0]=='~',yr=local?l.slice(1).split('|')[0]:'';if(local)l=(yr||'1900')+'-01-01'+l.slice(l.indexOf('|'));const [d,t,g,w,dir,cast,plot,c,a,note,ms,th]=l.split('|'),[y,m,n]=d.split('-').map(Number);
  return{i,local,yr,d,t,g:g.split(','),w:w||'',dir,cast,plot,c:c?+c:null,a:a?+a:null,ms:ms?+ms:null,th:th||"",n:+th||0,note,date:new Date(y,m-1,n),id:t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}})}
 const fmt=(d,o)=>d.toLocaleDateString('en-US',o),days=d=>Math.round((d-today)/864e5);
-function art(m,wide){const p=P0[m.id];return p?`<span class="pic" data-i="${m.i}" data-w="${wide?1:''}" style="background:${G[m.g[0]][1]}"><img loading="lazy" alt="" src="https://image.tmdb.org/t/p/${wide?'w500':'w342'}${E(p)}"></span>`:draw0(m,wide)}
+function art(m,wide){const p=P0[m.id];return p?`<span class="pic" data-i="${m.i}" data-w="${wide?1:''}"><img loading="lazy" alt="" src="https://image.tmdb.org/t/p/${wide?'w500':'w342'}${E(p)}"></span>`:draw0(m,wide)}
 function draw0(m,wide){const [b,k,l]=G[m.g[0]],h=[...m.t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),r=n=>(h>>>n)%30,x=r(2),y=r(7),f=h&1;
  const P={
  Action:()=>{let s='';for(let i=0;i<12;i++)s+=`<path d="M${35+x} ${95+y}L${35+x+190*Math.cos(i*.524)} ${95+y+190*Math.sin(i*.524)}L${35+x+190*Math.cos(i*.524+.24)} ${95+y+190*Math.sin(i*.524+.24)}Z" fill="${k}" opacity=".75"/>`;return s+`<circle cx="${35+x}" cy="${95+y}" r="27" fill="${l}"/><path d="M-20 170L60 128L160 160V210H-20Z" fill="${k}"/>`},
