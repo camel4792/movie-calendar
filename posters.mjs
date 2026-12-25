@@ -15,11 +15,12 @@ async function search(q){
   return (await r.json()).results||[];
 }
 if(!key)console.log('No TMDB_KEY secret yet: publishing with drawings.');
-else for(const l of (await readFile('movies.txt','utf8')).trim().split('\n')){
-  const [date,title]=l.split('|'),y=+date.slice(0,4),q=alias[title]||title;
+else for(const l of [...(await readFile('movies.txt','utf8')).trim().split('\n'),...JSON.parse(await readFile('theaters.json','utf8')).films]){
+  // Local repertory films have only a year, or nothing, in place of a date.
+  const [date,title]=l.split('|'),y=+date.slice(0,4),q=alias[title]||title;if(out[slug(title)])continue;
   if(title.startsWith('Untitled'))continue;
   try{
-    const c=(await search(q)).filter(m=>m.poster_path&&(norm(m.title)===norm(q)||norm(m.original_title)===norm(q))&&(!m.release_date||Math.abs(+m.release_date.slice(0,4)-y)<=1));
+    const c=(await search(q)).filter(m=>m.poster_path&&(norm(m.title)===norm(q)||norm(m.original_title)===norm(q))&&(!y||!m.release_date||Math.abs(+m.release_date.slice(0,4)-y)<=1));
     c.sort((a,b)=>Math.abs(new Date(a.release_date||'2100')-new Date(date))-Math.abs(new Date(b.release_date||'2100')-new Date(date)));
     // Second try: a title that is a longer or shorter form of ours, opening within 60 days.
     if(!c[0]){const near=m=>m.poster_path&&m.release_date&&Math.abs(new Date(m.release_date)-new Date(date))<60*864e5;
