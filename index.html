@@ -89,7 +89,7 @@ dialog[open]{animation:up .36s cubic-bezier(.22,.8,.3,1)}dialog.mv{transition:tr
 .dust{position:absolute;inset:0;pointer-events:none}.dust u{position:absolute;border-radius:50%;background:#fff3cf;opacity:.15;animation:du 6s ease-in-out infinite alternate}@keyframes du{to{transform:translate(var(--dx),var(--dy));opacity:.9}}@media(prefers-reduced-motion:reduce){.dust u{animation:none;opacity:.5}}
 .rate{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:14px;color:var(--soft)}.rate div{display:flex}.rate button{width:40px;height:44px;border:0;background:none;padding:9px;color:var(--soft)}.rate svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.500;stroke-linejoin:round}.rate .on{color:#e0a100}.rate .on svg{fill:currentColor}
 .lk a{display:block;width:max-content;max-width:100%;padding:9px 0;font-weight:600}.lk{margin:-9px 0}
-/* Phone held sideways: one slim bar, and the poster beside the details. */
+/* Phone held sideways: one slim bar on top, and the poster beside the details. */
 @media(orientation:landscape) and (max-height:499px){
 nav{padding-top:calc(env(safe-area-inset-top,0px) + 6px);padding-bottom:6px}nav .w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:center}
 .tabs{padding:3px;border-radius:11px}.tabs button{min-height:38px;font-size:14px}.find{margin-top:0;gap:6px}.find input{min-width:0;padding:0 10px}.find select{width:120px;padding:0 8px}.find input::placeholder{text-overflow:ellipsis}.find input{text-overflow:ellipsis}
