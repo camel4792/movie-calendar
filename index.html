@@ -74,7 +74,7 @@ dl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 10px;margin:16
 .loc{color:var(--soft);font-size:14px;margin:0}.days{display:flex;gap:8px;overflow-x:auto;padding:20px 0 2px;scrollbar-width:none}.days button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:none;font-weight:600}.days [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .open .tm{font-size:15px;font-weight:600;color:var(--ink)}.more{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 html{overscroll-behavior-y:none;background:#08132b;padding-top:env(safe-area-inset-top,0px)}#ptr{position:absolute;inset:0 0 auto;height:calc(env(safe-area-inset-top,0px) + 150px);padding:env(safe-area-inset-top,0px) 0 74px;background:#040915;color:#ffe2b8;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:600;font-size:15px;visibility:hidden}
-#ptr svg{width:34px;height:34px}#ptr.on{visibility:visible}#ptr.spin svg{animation:sp 1.1s linear infinite}nav.top{z-index:7}#page{overflow-x:clip;position:relative;background:var(--bg);min-height:100vh}#page.slide{transition:transform .38s cubic-bezier(.22,.8,.3,1)}@keyframes sp{to{transform:rotate(360deg)}}
+#ptr svg{width:34px;height:34px}#ptr.on{visibility:visible}#ptr.spin svg{animation:sp 1.1s linear infinite}nav.top{z-index:7}.next{position:absolute;left:0;right:0;height:100vh;overflow:hidden;pointer-events:none}#page{overflow-x:clip;position:relative;background:var(--bg);min-height:100vh}#page.slide{transition:transform .38s cubic-bezier(.22,.8,.3,1)}@keyframes sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#page.slide{transition:none}#ptr.spin svg{animation:none}}
 @media(min-width:1378px){.head,#now,main{padding-left:0;padding-right:0}#now{scroll-padding-left:0}}
 .dbar{position:sticky;top:0;height:0;z-index:3}.dbar i{display:none}
@@ -149,7 +149,7 @@ function local(fit){if(!T.theaters.length)return'<p class="empty">Local listings
    later=t.now.filter(ok).filter(x=>!x.times[S.d]&&Object.keys(x.times).some(d=>d>S.d));
   return`<section><h2>${E(t.name)}</h2><p class="loc">${E(t.address)}</p>${a.length?`<div class="grid">${a.map(x=>lrow(x,x.times[S.d]?E(x.times[S.d]):'Now playing')).join('')}</div>`:`<p class="loc" style="padding-top:12px">No times listed for ${lab(S.d)}.</p>`}${later.length||s.length?`<h3>Coming up</h3><div class="grid">${later.map(x=>{const d=Object.keys(x.times).filter(d=>d>S.d).sort()[0];return lrow(x,lab(d)+', '+E(x.times[d]))}).join('')}${s.map(x=>lrow(x,(x.d==day0?'Today':fmt(pd(x.d),{weekday:'short',month:'short',day:'numeric'}))+(x.note?', '+E(x.note):''))).join('')}</div>`:''}<a class="more" target="_blank" rel="noopener" href="${E(t.url)}">${timed?'Tickets and full schedule':'Showtimes and tickets'}</a></section>`}).join('')+`<p class="loc" style="padding-top:20px">Checked ${fmt(pd(T.checked),{month:'long',day:'numeric'})}. Times are afternoon and evening unless marked AM. They can change, so confirm on the theater's site.</p>`}
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function draw(){
+function view(){
  const q=S.q.toLowerCase(),fit=m=>(!S.g||m.g.includes(S.g))&&(!q||(m.t+m.cast+m.dir).toLowerCase().includes(q)),hit=M.filter(m=>!m.local&&fit(m));
  const up=hit.filter(m=>days(m.date)>=0);let h='';
  if(S.v=='now'){const p=hit.filter(m=>m.th&&days(m.date)<7).sort((a,b)=>b.n-a.n||(b.th>a.th?1:-1)||b.date-a.date),w=m=>m.n>=600||m.th=='W',o=p.filter(m=>days(m.date)<=0);
@@ -159,8 +159,9 @@ function draw(){
  if(S.v=='score'){const a=hit.filter(m=>m[S.k]!=null).sort((a,b)=>b[S.k]-a[S.k]||a.date-b.date);h=`<div class="sort" role="group" aria-label="Rank by">${[['c','Critics'],['a','Audience'],['ms','Metascore']].map(([k,n])=>`<button data-k="${k}" aria-pressed="${S.k==k}">${n}</button>`).join('')}</div>`+(a.length?`<section><h2>Highest first</h2>${grid(a,1)}</section>`:'<p class="empty">No scored films match.</p>')}
  if(S.v=='saved'){const e=M.filter(m=>m.local&&fit(m)&&saved.has(m.id));h=dates(hit.filter(m=>saved.has(m.id)))+(e.length?`<section><h2>Local screenings</h2>${grid(e)}</section>`:'')}
  if(S.v=='local')h=local(fit);
- const x0=$('.days')?.scrollLeft||0;
- $('#list').innerHTML=h||`<p class="empty">${S.v=='saved'&&!saved.size?'Tap the bookmark beside any film to keep it here.':'No films match. Try a different search or genre.'}</p>`;
+ return h||`<p class="empty">${S.v=='saved'&&!saved.size?'Tap the bookmark beside any film to keep it here.':'No films match. Try a different search or genre.'}</p>`;
+}
+function draw(nodes){const x0=$('.days')?.scrollLeft||0;if(nodes)$('#list').replaceChildren(...nodes);else $('#list').innerHTML=view();
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==S.v));
  const D=$('.days');if(D){D.scrollLeft=x0;const c=D.querySelector('[aria-pressed=true]');if(c)D.scrollTo({left:c.offsetLeft-D.offsetLeft-(D.clientWidth-c.offsetWidth)/2,behavior:calm?'auto':'smooth'})}}
 function toggle(id){const on=!saved.has(id);on?saved.add(id):saved.delete(id);keep();sync();
@@ -180,18 +181,21 @@ function show(m){const nx=new Date(m.date);nx.setDate(nx.getDate()+1);const ymd=
 document.addEventListener('click',e=>{const s=e.target.closest('[data-s]'),o=e.target.closest('[data-o]'),v=e.target.closest('[data-v]');
  const r=e.target.closest('[data-r]');if(r)rate(r.dataset.f,+r.dataset.r);else if(s)toggle(s.dataset.s);else if(e.target.closest('[data-d]')){S.d=e.target.closest('[data-d]').dataset.d;draw();$('.days [aria-pressed=true]')?.focus({preventScroll:true})}else if(e.target.closest('[data-k]')){S.k=e.target.closest('[data-k]').dataset.k;draw()}else if(o)show(M[o.dataset.o]);else if(v)pick(v.dataset.v)
  else if(e.target.id=='x'||e.target==$('#dlg')&&!Q.contains(document.elementFromPoint(e.clientX,e.clientY)?.closest('.info,.art')))hide()});
-function pick(v){S.v=v;keep();draw();const y=$('nav').previousElementSibling.getBoundingClientRect().bottom+scrollY-parseFloat(getComputedStyle($('nav')).paddingTop)+10;if(scrollY>y)scrollTo(0,y)}
-// Swipe the list left or right to change tabs. The day buttons keep their own sideways scroll, and the screen edges are left to the phone.
-{const L=$('#list'),V=[...document.querySelectorAll('#tabs button')].map(b=>b.dataset.v);let a=null,on=false,dx=0,lx=0,lt=0,v=0,busy=false;
-const move=(x,ms)=>{L.style.transition=ms?`transform ${ms}ms cubic-bezier(.22,.8,.3,1)`:'none';L.style.transform=x?`translateX(${x}px)`:'';if(ms)return new Promise(r=>setTimeout(r,ms))};
+const listY=()=>$('nav').previousElementSibling.getBoundingClientRect().bottom+scrollY-parseFloat(getComputedStyle($('nav')).paddingTop)+10;
+function pick(v,nodes){S.v=v;keep();draw(nodes);const y=listY();if(scrollY>y)scrollTo(0,y)}
+// Swipe the list left or right to change tabs: the next list sits right beside this one and moves with it. The day buttons keep their own sideways scroll, and the screen edges are left to the phone.
+{const L=$('#list'),V=[...document.querySelectorAll('#tabs button')].map(b=>b.dataset.v);let a=null,on=false,dx=0,lx=0,lt=0,v=0,busy=false,N=null,side=0;
+const move=(x,ms)=>{for(const [e,o] of [[L,0],[N,side*innerWidth]])if(e){e.style.transition=ms?`transform ${ms}ms cubic-bezier(.22,.8,.3,1)`:'none';e.style.transform=x+o?`translateX(${x+o}px)`:''}if(ms)return new Promise(r=>setTimeout(r,ms))};
+const drop=()=>{N?.remove();N=null;side=0};
+const beside=d=>{if(d==side)return;drop();const n=V[V.indexOf(S.v)+d];if(!n)return;const was=S.v;S.v=n;N=document.createElement('main');N.className='w next';N.innerHTML=view();S.v=was;side=d;N.style.top=L.offsetTop+Math.max(0,scrollY-listY())+'px';L.after(N)};
 L.addEventListener('touchstart',e=>{const t=e.touches[0];on=false;dx=v=0;a=!busy&&e.touches.length==1&&!e.target.closest('.days')&&t.clientX>24&&t.clientX<innerWidth-24?{x:t.clientX,y:t.clientY}:null;lx=t.clientX;lt=e.timeStamp},{passive:true});
 L.addEventListener('touchmove',e=>{if(!a)return;const t=e.touches[0],x=t.clientX-a.x,y=t.clientY-a.y;
  if(!on){if(Math.abs(x)<8&&Math.abs(y)<8)return;if(Math.abs(x)<1.4*Math.abs(y)||!e.cancelable){a=null;return}on=true;a.x+=Math.sign(x)*8}
  if(e.cancelable)e.preventDefault();dx=t.clientX-a.x;if(e.timeStamp>lt)v=(t.clientX-lx)/(e.timeStamp-lt);lx=t.clientX;lt=e.timeStamp;
- move(V[V.indexOf(S.v)+(dx<0?1:-1)]?dx:dx/4)},{passive:false});
+ const d=dx<0?1:-1;beside(d);move(N?dx:dx/4)},{passive:false});
 const end=async ok=>{const was=on;on=false;a=null;if(!was)return;const d=dx<0?1:-1,n=V[V.indexOf(S.v)+d];busy=true;
- if(ok&&n&&-d*v>-.1&&(Math.abs(dx)>innerWidth*.28||Math.abs(dx)>20&&Math.abs(v)>.3)){if(!calm)await move(-d*innerWidth,150);pick(n);if(!calm){move(d*innerWidth);L.getBoundingClientRect();await move(0.01,240)}}else await move(0.01,calm?1:220);
- move(0);busy=false};
+ if(ok&&n&&-d*v>-.1&&(Math.abs(dx)>innerWidth*.28||Math.abs(dx)>20&&Math.abs(v)>.3)){if(!calm)await move(-d*innerWidth,260);const k=[...N.childNodes];drop();move(0);pick(n,k)}else{await move(0,calm?1:220);drop();move(0)}
+ busy=false};
 L.addEventListener('touchend',()=>end(true));L.addEventListener('touchcancel',()=>end(false))}
 // Film drawer: slides up to open. Drag it down, tap above it, or tap the X to close.
 const Q=$('#dlg'),phone=()=>innerWidth<700;let shutting=false;
