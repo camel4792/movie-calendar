@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Movies"><meta name="theme-color" content="#2a0710">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Movies"><meta name="theme-color" content="#2a0710">
 <title>Moving Pictures</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Anton&display=swap">
 <style>
@@ -8,7 +8,6 @@ body{margin:0}[hidden]{display:none!important}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#2a0710;z-index:6}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .w{max-width:1240px;margin:auto}
@@ -17,7 +16,7 @@ header{position:relative;overflow:hidden;background:#2a0710;color:#fff6dd;text-s
 h1{font:400 clamp(40px,12.4vw,64px)/1.02 Anton,Impact,sans-serif;margin:0 0 6px}
 header p{margin:0;font-weight:500;color:#ffe2b8}
 h2{font:400 28px/1.1 Anton,Impact,sans-serif;margin:0}
-.shelf{background:#2a0710;color:#fff;padding:20px 0 22px}
+.shelf{position:relative;z-index:6;background:#2a0710;color:#fff;padding:20px 0 22px}
 .head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 var(--gr) 12px var(--g)}
 .head div{display:flex;gap:8px}.head button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff80;background:none;font-size:20px}
 #now{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--gr) 6px var(--g);scroll-padding-left:var(--g);scrollbar-width:none}
@@ -73,11 +72,11 @@ dl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 10px;margin:16
 .art.has{height:min(380px,48dvh)}.art .pic{height:100%}.art .pic img{object-fit:contain}
 .loc{color:var(--soft);font-size:14px;margin:0}.days{display:flex;gap:8px;overflow-x:auto;padding:20px 0 2px;scrollbar-width:none}.days button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:none;font-weight:600}.days [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .open .tm{font-size:15px;font-weight:600;color:var(--ink)}.more{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-html{overscroll-behavior-y:none;background:var(--bg)}#ptr{position:absolute;inset:0 0 auto;height:calc(env(safe-area-inset-top,0px) + 150px);padding:env(safe-area-inset-top,0px) 0 74px;background:#14030a;color:#ffe2b8;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:600;font-size:15px;visibility:hidden}
+html{overscroll-behavior-y:none;background:var(--bg);padding-top:env(safe-area-inset-top,0px)}nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:env(safe-area-inset-top,0px);background:#2a0710}#ptr{position:absolute;inset:0 0 auto;height:calc(env(safe-area-inset-top,0px) + 150px);padding:env(safe-area-inset-top,0px) 0 74px;background:#14030a;color:#ffe2b8;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:600;font-size:15px;visibility:hidden}
 #ptr svg{width:34px;height:34px}#ptr.on{visibility:visible}#ptr.spin svg{animation:sp 1.1s linear infinite}#page{position:relative;background:var(--bg)}#page.slide{transition:transform .38s cubic-bezier(.22,.8,.3,1)}@keyframes sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#page.slide{transition:none}#ptr.spin svg{animation:none}}
 @media(min-width:1378px){.head,#now,main{padding-left:0;padding-right:0}#now{scroll-padding-left:0}}
-</style></head><body><div id="ptr" role="status"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ffe2b8"/><g fill="#14030a"><circle cx="20" cy="9.5" r="4.2"/><circle cx="30" cy="16.8" r="4.2"/><circle cx="26.2" cy="28.5" r="4.2"/><circle cx="13.8" cy="28.5" r="4.2"/><circle cx="10" cy="16.8" r="4.2"/><circle cx="20" cy="20" r="2.4"/></g></svg><span></span></div><div id="page"><script>/* Reopen the shelf after a page update so the slide is not interrupted. */try{if(sessionStorage.shelf){document.querySelector('#ptr').className='on spin';document.querySelector('#ptr span').textContent='Updating';document.querySelector('#page').style.transform='translateY(76px)'}}catch{}</script>
+</style></head><body><div id="ptr" role="status"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ffe2b8"/><g fill="#14030a"><circle cx="20" cy="9.5" r="4.2"/><circle cx="30" cy="16.8" r="4.2"/><circle cx="26.2" cy="28.5" r="4.2"/><circle cx="13.8" cy="28.5" r="4.2"/><circle cx="10" cy="16.8" r="4.2"/><circle cx="20" cy="20" r="2.4"/></g></svg><span></span></div><div id="page"><script>/* Reopen the shelf after a page update so the slide is not interrupted. */try{if(sessionStorage.shelf){document.querySelector('#ptr').className='on spin';document.querySelector('#ptr span').textContent='Updating';document.querySelector('#page').style.transform='translateY(calc(76px + env(safe-area-inset-top,0px)))'}}catch{}</script>
 <header><i class="beam" aria-hidden="true"></i><i class="lamp" aria-hidden="true"></i><div class="w"><h1>Moving Pictures</h1><p id="sum">Now playing through December 2027</p></div></header>
 <div class="shelf"><div class="w"><div class="head"><h2>Biggest in theaters</h2><div><button id="pv" aria-label="Previous films">‹</button><button id="nx" aria-label="More films">›</button></div></div><div id="now" tabindex="0" aria-label="Films in the most theaters"></div></div></div>
 <nav><div class="w"><div class="tabs" id="tabs"><button data-v="now">Now</button><button data-v="local">Local</button><button data-v="date">Date</button><button data-v="genre">Genre</button><button data-v="score">Score</button><button data-v="saved">Saved</button></div>
@@ -167,7 +166,7 @@ use(await get('no-cache'));top();draw();
 // Phones can hold an old copy of the page. version.txt has the page's build and the date the data was checked.
 const BUILD='BUILD_ID',fresh=()=>fetch('./',{cache:'reload'}).catch(()=>{}).then(()=>location.reload());
 const stale=()=>fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const [v,d]=t.trim().split('\n');if(!/^[0-9a-f]{40}$/.test(v))return false;if(d)$('#chk').textContent=d;if(v==BUILD)return false;if(sessionStorage.up==v)return false;sessionStorage.up=v;return true}).catch(()=>false);
-{const P=$('#ptr'),page=$('#page'),H=76,wait=t=>new Promise(r=>setTimeout(r,t));let y0=null,x0=0,p=0,pulling=false,busy=false,away=0;
+{const P=$('#ptr'),page=$('#page'),H=76+(parseFloat(getComputedStyle(P).paddingTop)||0),wait=t=>new Promise(r=>setTimeout(r,t));let y0=null,x0=0,p=0,pulling=false,busy=false,away=0;
 const say=t=>{const e=P.lastElementChild;if(e.textContent!=t)e.textContent=t};
 const put=v=>{page.style.transform=v?`translateY(${v}px)`:''};
 const slide=async v=>{page.classList.add('slide');page.getBoundingClientRect();put(v);await wait(calm?0:400);page.classList.remove('slide')};
@@ -179,7 +178,7 @@ const update=async()=>{busy=true;P.className='on spin';P.firstElementChild.style
 addEventListener('touchstart',e=>{pulling=false;y0=!busy&&scrollY<=0&&e.touches.length==1&&!$('#dlg').open?e.touches[0].clientY:null;x0=e.touches[0].clientX},{passive:true});
 addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0;
  if(!pulling){if(d<=0||Math.abs(e.touches[0].clientX-x0)>d||scrollY>0){y0=null;return}pulling=true;P.className='on'}
- if(e.cancelable)e.preventDefault();p=d<=0?0:Math.round(130*(1-Math.exp(-d/190)));put(p);if(!calm)P.firstElementChild.style.transform=`rotate(${p*3}deg)`;say(p>=H*.85?'Release to update':'Pull to update')},{passive:false});
+ if(e.cancelable)e.preventDefault();p=d<=0?0:Math.round(1.7*H*(1-Math.exp(-d/(H>90?1.7*H:190))));put(p);if(!calm)P.firstElementChild.style.transform=`rotate(${p*3}deg)`;say(p>=H*.85?'Release to update':'Pull to update')},{passive:false});
 const end=ok=>{if(y0==null)return;y0=null;if(!pulling)return;pulling=false;ok&&p>=H*.85?update():shut()};
 addEventListener('touchend',()=>end(true));addEventListener('touchcancel',()=>end(false));
 let back=false;try{back=sessionStorage.shelf;delete sessionStorage.shelf}catch{}
