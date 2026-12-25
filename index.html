@@ -73,6 +73,8 @@ dl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 10px;margin:16
 .art.has{height:min(380px,48dvh)}.art .pic{height:100%;display:grid;place-items:center;padding:14px 16px}.art .pic img{width:auto;height:100%;min-height:0;max-width:100%;object-fit:contain;border-radius:6px;box-shadow:0 0 0 1px #ffffff3d}.open .pic::after,#now .pic::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff26;pointer-events:none}
 .loc{color:var(--soft);font-size:14px;margin:0}.days{display:flex;gap:8px;overflow-x:auto;padding:20px 0 2px;scrollbar-width:none}.days button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:none;font-weight:600}.days [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .open .tm{font-size:15px;font-weight:600;color:var(--ink)}.more{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+/* Focus outlines are for keyboards. iPhones also draw them after a touch, which put blue bars above and below the box office row. */
+html:not(.kb) :focus-visible:not(input,select){outline:0}
 /* No grey flash on touch, and no text selection or image menu on things you tap or swipe. Text in the film drawer can still be selected. */
 *{-webkit-tap-highlight-color:transparent}button,.shelf,nav,header,#list{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.pic img{-webkit-user-drag:none}input{-webkit-user-select:text;user-select:text}
 /* Without this iPhones enlarge the text when turned sideways. */
@@ -210,6 +212,7 @@ const end=async ok=>{const was=on;on=false;a=null;if(!was)return;const d=dx<0?1:
  if(ok&&n&&-d*v>-.1&&(Math.abs(dx)>innerWidth*.225||Math.abs(dx)>16&&Math.abs(v)>.24)){if(!calm)await move(-d*innerWidth,215);/* The incoming list becomes the list as it stands: rebuilding it here made the posters blink. */L.remove();L=N;N=null;side=0;L.id='list';L.className='w';L.removeAttribute('style');pick(n,true)}else{await move(0,calm?1:220);drop();move(0)}
  busy=false};
 R.addEventListener('touchend',()=>end(true));R.addEventListener('touchcancel',()=>end(false))}
+addEventListener('keydown',e=>{if(/^(Tab|Arrow|Enter$| $)/.test(e.key))document.documentElement.classList.add('kb')},true);addEventListener('pointerdown',()=>document.documentElement.classList.remove('kb'),true);
 // Film drawer: slides up to open. Drag it down, tap above it, or tap the X to close.
 const Q=$('#dlg'),phone=()=>innerWidth<700||innerHeight<500&&innerWidth>innerHeight;let shutting=false;
 const rest=()=>{Q.classList.remove('mv');Q.style.transform='';Q.style.removeProperty('--bd');shutting=false};
