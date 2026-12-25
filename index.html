@@ -68,18 +68,19 @@ dl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 10px;margin:16
 .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
 .acts>*{min-height:46px;display:grid;place-items:center;text-align:center;border-radius:10px;border:1px solid var(--line);background:none;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);padding:4px 8px}
 #keep{background:var(--red);color:#fff;border:0}
-.pic{background:#000;position:relative;overflow:hidden;display:block;flex:none}.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic{background:#101114;position:relative;overflow:hidden;display:block;flex:none}.pic img{width:100%;height:100%;object-fit:cover;display:block}
 .open>.pic,.open>svg{flex:0 0 68px!important;width:68px;height:102px;border-radius:6px}.open>span:last-child{flex:1}#now button>svg{height:207px}#now .pic{width:138px;height:207px;border-radius:8px;box-shadow:0 6px 0 #0003}
-.art.has{height:min(380px,48dvh)}.art .pic{height:100%}.art .pic img{object-fit:contain}
+.art.has{height:min(380px,48dvh)}.art .pic{height:100%;display:grid;place-items:center;padding:14px 16px}.art .pic img{width:auto;height:100%;min-height:0;max-width:100%;object-fit:contain;border-radius:6px;box-shadow:0 0 0 1px #ffffff3d}.open .pic::after,#now .pic::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff26;pointer-events:none}
 .loc{color:var(--soft);font-size:14px;margin:0}.days{display:flex;gap:8px;overflow-x:auto;padding:20px 0 2px;scrollbar-width:none}.days button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:none;font-weight:600}.days [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .open .tm{font-size:15px;font-weight:600;color:var(--ink)}.more{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-html{overscroll-behavior-y:none;background:#08132b;padding-top:env(safe-area-inset-top,0px)}#ptr{position:absolute;inset:0 0 auto;height:calc(env(safe-area-inset-top,0px) + 150px);padding:env(safe-area-inset-top,0px) 0 74px;background:#040915;color:#ffe2b8;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:600;font-size:15px;visibility:hidden}
+/* Without this iPhones enlarge the text when turned sideways. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none;background:#08132b;padding-top:env(safe-area-inset-top,0px)}#ptr{position:absolute;inset:0 0 auto;height:calc(env(safe-area-inset-top,0px) + 150px);padding:env(safe-area-inset-top,0px) 0 74px;background:#040915;color:#ffe2b8;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:600;font-size:15px;visibility:hidden}
 #ptr svg{width:34px;height:34px}#ptr.on{visibility:visible}#ptr.spin svg{animation:sp 1.1s linear infinite}nav.top{z-index:7}.next{position:absolute;left:0;right:0;height:100vh;overflow:hidden;pointer-events:none}#page{overflow-x:clip;position:relative;background:var(--bg);min-height:100vh}#page.slide{transition:transform .38s cubic-bezier(.22,.8,.3,1)}@keyframes sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#page.slide{transition:none}#ptr.spin svg{animation:none}}
 @media(min-width:1378px){.head,#now,main{padding-left:0;padding-right:0}#now{scroll-padding-left:0}}
 .dbar{position:sticky;top:0;height:0;z-index:3}.dbar i{display:none}
 dialog{overscroll-behavior:none}
-@media(max-width:699px){dialog{position:fixed;inset:auto 0 0;margin:0;width:100%;height:calc(100% - env(safe-area-inset-top,0px) - 10px);max-width:none;max-height:none;border-radius:22px 22px 0 0;will-change:transform}
+@media(max-width:699px),(orientation:landscape) and (max-height:499px){dialog{position:fixed;inset:auto 0 0;margin:0;width:100%;height:calc(100% - env(safe-area-inset-top,0px) - 10px);max-width:none;max-height:none;border-radius:22px 22px 0 0;will-change:transform}
 dialog[open]{animation:up .36s cubic-bezier(.22,.8,.3,1)}dialog.mv{transition:transform .28s cubic-bezier(.3,.7,.4,1)}@keyframes up{from{transform:translateY(100%)}}
 .dbar i{display:block;position:absolute;left:50%;top:8px;width:42px;height:5px;margin-left:-21px;border-radius:3px;background:#fff;box-shadow:0 0 0 1px #0004,0 1px 5px #0006}.art{height:210px}.art.has{height:min(420px,48dvh)}.art.has .pic{padding-top:22px}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}dialog.mv{transition:none}}
@@ -88,6 +89,16 @@ dialog[open]{animation:up .36s cubic-bezier(.22,.8,.3,1)}dialog.mv{transition:tr
 .dust{position:absolute;inset:0;pointer-events:none}.dust u{position:absolute;border-radius:50%;background:#fff3cf;opacity:.15;animation:du 6s ease-in-out infinite alternate}@keyframes du{to{transform:translate(var(--dx),var(--dy));opacity:.9}}@media(prefers-reduced-motion:reduce){.dust u{animation:none;opacity:.5}}
 .rate{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:14px;color:var(--soft)}.rate div{display:flex}.rate button{width:40px;height:44px;border:0;background:none;padding:9px;color:var(--soft)}.rate svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.500;stroke-linejoin:round}.rate .on{color:#e0a100}.rate .on svg{fill:currentColor}
 .lk a{display:block;width:max-content;max-width:100%;padding:9px 0;font-weight:600}.lk{margin:-9px 0}
+/* Phone held sideways: one slim bar, and the poster beside the details. */
+@media(orientation:landscape) and (max-height:499px){
+nav{padding-top:calc(env(safe-area-inset-top,0px) + 6px);padding-bottom:6px}nav .w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:center}
+.tabs{padding:3px;border-radius:11px}.tabs button{min-height:38px;font-size:14px}.find{margin-top:0;gap:6px}.find input{min-width:0;padding:0 10px}.find select{width:120px;padding:0 8px}.find input::placeholder{text-overflow:ellipsis}.find input{text-overflow:ellipsis}
+section h2{padding-top:20px;scroll-margin-top:70px}.days{padding-top:14px}.sort{padding-top:14px}
+dialog{inset:auto max(12px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)) 0;width:auto;max-width:900px;margin:0 auto;height:calc(100% - env(safe-area-inset-top,0px) - 8px)}
+dialog[open]{display:grid;grid-template-columns:minmax(180px,32%) minmax(0,1fr);align-content:start;align-items:start}.dbar{grid-column:1/-1}
+.art,.art.has{position:sticky;top:0;height:calc(100dvh - env(safe-area-inset-top,0px) - 8px)}.art.has .pic{padding:20px 16px calc(16px + env(safe-area-inset-bottom,0px))}.art .pic img{height:auto;max-height:100%}
+.info{padding-top:26px}.info h2{padding-right:52px}
+}
 /* iOS 26 swaps the status bar blur for a solid colour once a full-width bar locks at the top, and keeps it. It samples 4px down at top centre; this narrow, almost clear box sits there so the blur always stays. Needs its faint background. */
 #spot{position:fixed;top:0;left:50%;width:40px;height:12px;margin-left:-20px;z-index:9;background:#08132b03;pointer-events:none}
 </style></head><body><i id="spot" aria-hidden="true"></i><div id="ptr" role="status"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ffe2b8"/><g fill="#040915"><circle cx="20" cy="9.5" r="4.2"/><circle cx="30" cy="16.8" r="4.2"/><circle cx="26.2" cy="28.5" r="4.2"/><circle cx="13.8" cy="28.5" r="4.2"/><circle cx="10" cy="16.8" r="4.2"/><circle cx="20" cy="20" r="2.4"/></g></svg><span></span></div><div id="page"><script>/* Reopen the shelf after a page update so the slide is not interrupted. */try{if(sessionStorage.shelf){document.querySelector('#ptr').className='on spin';document.querySelector('#ptr span').textContent='Updating';document.querySelector('#page').style.transform='translateY(calc(76px + env(safe-area-inset-top,0px)))'}}catch{}</script>
@@ -198,7 +209,7 @@ const end=async ok=>{const was=on;on=false;a=null;if(!was)return;const d=dx<0?1:
  busy=false};
 L.addEventListener('touchend',()=>end(true));L.addEventListener('touchcancel',()=>end(false))}
 // Film drawer: slides up to open. Drag it down, tap above it, or tap the X to close.
-const Q=$('#dlg'),phone=()=>innerWidth<700;let shutting=false;
+const Q=$('#dlg'),phone=()=>innerWidth<700||innerHeight<500&&innerWidth>innerHeight;let shutting=false;
 const rest=()=>{Q.classList.remove('mv');Q.style.transform='';Q.style.removeProperty('--bd');shutting=false};
 const hide=()=>{if(shutting||!Q.open)return;if(!phone()||calm){Q.close();rest();return}shutting=true;Q.classList.add('mv');Q.getBoundingClientRect();Q.style.transform='translateY(100%)';Q.style.setProperty('--bd',0);setTimeout(()=>{Q.close();rest()},290)};
 {let a=null,on=false,dy=0,ly=0,lt=0,v=0,t0=0;
