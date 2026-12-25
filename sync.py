@@ -21,7 +21,7 @@ def page():
     a=re.sub(r'<meta name="claude:[^>]*>\n','',a)
     head,body=a.split('</style>',1)
     head+='''.pic{position:relative;overflow:hidden;display:block;flex:none}.pic img{width:100%;height:100%;object-fit:cover;display:block}
-.open>.pic{width:60px;height:89px;border-radius:6px}#now .pic{width:138px;height:206px;border-radius:8px;box-shadow:0 6px 0 #0003}
+.open>.pic,.open>svg{flex:0 0 68px!important;width:68px;height:102px;border-radius:6px}.open>span:last-child{flex:1}#now button>svg{height:207px}#now .pic{width:138px;height:207px;border-radius:8px;box-shadow:0 6px 0 #0003}
 .art.has{height:min(380px,48dvh)}.art .pic{height:100%}.art .pic img{object-fit:contain}
 </style>'''
     b=R(b,'function art(m,wide){','''let P0={};
