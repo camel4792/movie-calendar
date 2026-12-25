@@ -125,7 +125,8 @@
 2026-10-16|Sense and Sensibility|Romance,Drama|Focus Features|Georgia Oakley|Daisy Edgar-Jones, Esmé Creed-Miles, Caitríona Balfe|Two very different sisters look for love after losing their home.|78|88||71
 2026-10-16|Street Fighter|Action|Paramount|Kitao Sakurai|Noah Centineo, Andrew Koji, Callina Liang|In 1993, Chun-Li brings Ryu and Ken back together for a deadly tournament.|42|77||43
 2026-10-16|Whalefall|Thriller,Drama|20th Century|Brian Duffield|Austin Abrams, Josh Brolin, Elisabeth Shue|A diver is swallowed by a whale and has an hour of air to get out.|75|81||59
-2026-10-16|You Can See Everything|Comedy,Drama|A24|Nathan Fielder, Lance Oppenheim|Nathan Fielder, Elizabeth Holmes, Amanda Seyfried|A documentary that starts 34 days before Elizabeth Holmes goes to prison and gets stranger from there.|96|95||97
+2026-10-16|You Can See Everything|Comedy,Drama|A24|Nathan Fielder, Lance Oppenheim|Nathan Fielder, Elizabeth Holmes, Amanda Seyfried|A documentary that starts 34 days before Elizabeth Holmes goes to prison and gets stranger from there.|96|95||97|82
+2026-10-16|La Bola Negra|Drama,Romance|Netflix|Javier Ambrossi, Javier Calvo|Guitarricadelafuente, Miguel Bernardeau, Carlos González, Penélope Cruz|The lives of three men in 1932, 1937 and 2017 turn out to be bound together in this Spanish epic.|87|97||77|42
 2026-10-23|Fatherland|Drama|In theaters|Paweł Pawlikowski|Sandra Hüller, Hanns Zischler|Thomas Mann and his daughter Erika travel through a divided postwar Germany.|93|80||86|24
 2026-10-23|Clayface|Horror,Superhero|Warner Bros. / DC|James Watkins|Tom Rhys Harries, Naomi Ackie, Max Minghella|A disfigured actor turns to a scientist, and his body becomes living clay.|77|94||59
 2026-10-23|Klara and the Sun|Sci-fi,Drama|Sony|Taika Waititi|Jenna Ortega, Amy Adams, Mia Tharia|A robot companion tries to help the sick girl who takes her home.|25|74||31
@@ -138,10 +139,11 @@
 2026-11-06|I Play Rocky|Drama|Amazon MGM|Peter Farrelly|Anthony Ippolito, AnnaSophia Robb, Toby Kebbell|The true story of an unknown actor convinced he was meant to write and star in Rocky.|87|98||68|575
 2026-11-06|Wild Horse Nine|Comedy,Thriller|Searchlight|Martin McDonagh|John Malkovich, Sam Rockwell, Steve Buscemi, Tom Waits|Two CIA agents are sent from Santiago to Easter Island shortly before Chile's 1973 coup.|93|92||77|200
 2026-11-06|Being Heumann|Drama|Apple TV|Sian Heder|Ruth Madeley, Mark Ruffalo, Dylan O'Brien|Judy Heumann leads a 1977 sit-in for the rights of disabled Americans.|89|83||64
+2026-11-06|Ramayana: Rise of a Legend|Fantasy,Action|Sony|Nitesh Tiwari|Ranbir Kapoor, Sai Pallavi, Yash, Sunny Deol|A prince and princess are sent into exile in the first half of a film of the Hindu epic.|78|93||58|25
 2026-11-11|Ghost Soldier|Action|Sony|William Eubank|Jim Caviezel, Olivia Thirlby, Garret Dillahunt|A reclusive former soldier takes on a company trying to seize his hometown's land.|42|90||
 2026-11-13|Ebenezer|Fantasy,Drama|Paramount|Ti West|Johnny Depp, Rupert Grint, Andrea Riseborough, Sam Claflin|Three spirits visit Scrooge on Christmas Eve in a new version of the Dickens story.|55|89||46|1648
 2026-11-13|How to Rob a Bank|Action,Thriller|Amazon MGM|David Leitch|Nicholas Hoult, Zoë Kravitz, Anna Sawai|A crew of social-media-savvy robbers livestream their heists and go viral.|42|80||49
-2026-11-13|Paper Tiger|Thriller,Drama|Neon|James Gray|Adam Driver, Scarlett Johansson, Miles Teller|In 1986 New York, a naive engineer goes into business with his ex-cop brother.|87|69||82|51
+2026-11-13|Paper Tiger|Thriller,Drama|Neon|James Gray|Adam Driver, Scarlett Johansson, Miles Teller|In 1986 New York, a naive engineer goes into business with his ex-cop brother.|87|70||82|51
 2026-11-13|Victorian Psycho|Horror|In theaters|Zachary Wigon|Maika Monroe, Jason Isaacs, Thomasin McKenzie|A governess with a dark side arrives at a gothic manor in 1858.|75|||52
 2026-11-18|Madden|Drama|Amazon MGM|David O. Russell|Nicolas Cage, Christian Bale, Kathryn Hahn|A biopic of football coach and broadcaster John Madden and his friendship with Al Davis.|18|||25
 2026-11-20|The Hunger Games: Sunrise on the Reaping|Sci-fi,Action|Lionsgate|Francis Lawrence|Joseph Zada, Jesse Plemons, Mckenna Grace, Ralph Fiennes|A prequel set 24 years before the original films, following young Haymitch into the Games.|66|93||55|2857
@@ -164,41 +166,41 @@
 2026-12-11|Rose|Drama|In theaters|Markus Schleinzer|Sandra Hüller|In the 17th century, a woman passes as a male soldier and claims a farm.|92|||85|3
 2026-12-18|Avengers: Doomsday|Superhero,Action|Marvel / Disney|Anthony and Joe Russo|Robert Downey Jr., Pedro Pascal, Chris Hemsworth, Vanessa Kirby|Heroes from three universes come together against Doctor Doom.|39|81||38|4020
 2026-12-18|Dune: Part Three|Sci-fi,Drama|Warner Bros.|Denis Villeneuve|Timothée Chalamet, Zendaya, Jason Momoa, Florence Pugh|Nearly two decades after taking control, Paul Atreides rules as a ruthless emperor.|77|88||67|3602
-2026-12-23|The Angry Birds Movie 3|Animation,Comedy|In theaters|John Rice|Jason Sudeikis, Josh Gad, Rachel Bloom, Emma Myers|Red faces fatherhood and has to save the world.|25|83||38|2900
+2026-12-23|The Angry Birds Movie 3|Animation,Comedy|In theaters|John Rice|Jason Sudeikis, Josh Gad, Rachel Bloom, Emma Myers|Red faces fatherhood and has to save the world.|24|83||38|2900
 2026-12-25|Artificial|Drama,Comedy|Neon|Luca Guadagnino|Andrew Garfield, Billie Lourd, Monica Barbaro, Yura Borisov|The story of OpenAI and the race to build powerful AI.|89||Five screens in New York and Los Angeles at first; goes wide January 8.|75|5
-2026-12-25|Coward|Drama|In theaters|Lukas Dhont|Cast not listed|A First World War drama from the director of Close.|96|||71|L
-2026-12-25|Jumanji: Open World|Action,Comedy|Sony|Jake Kasdan|Dwayne Johnson, Kevin Hart, Jack Black, Karen Gillan|Jumanji breaks out of its game and brings the jungle to the players.|47|||43|3757
-2026-12-25|Mr. Irrelevant|Drama|Paramount|Jonathan Levine|David Corenswet, Isabel May, David Krumholtz|The true story of John Tuggle, the last pick of the 1983 NFL draft.|89|||62|2515
-2026-12-25|The Debut|Comedy|A24|Jesse Eisenberg|Julianne Moore, Paul Giamatti, Halle Bailey|A shy housewife cast in a community theater show becomes a zealous method actor.|92|83|Opened in five theaters December 11; goes wide December 25.|80|1227
-2026-12-25|Werwulf|Horror|Focus Features|Robert Eggers|Aaron Taylor-Johnson, Willem Dafoe, Lily-Rose Depp|A grim, folkloric werewolf tale of devotion and damnation.|79|78||66|2636
-2026-12-30|Look Back|Drama|In theaters|Hirokazu Kore-eda|Cast not listed|Two girls bond over drawing manga in this live-action version of Tatsuki Fujimoto's story.|88|||77
-2027-01-01|Pendulum|Horror,Thriller|Vertical|Mark Heyman|Joseph Gordon-Levitt, Phoebe Dynevor, Norman Reedus|A young couple at a new-age retreat must decide whether its practices heal or hide something terrifying.||
+2026-12-25|Coward|Drama|In theaters|Lukas Dhont|Cast not listed|A First World War drama from the director of Close.|95|||71|L
+2026-12-25|Jumanji: Open World|Action,Comedy|Sony|Jake Kasdan|Dwayne Johnson, Kevin Hart, Jack Black, Karen Gillan|Jumanji breaks out of its game and brings the jungle to the players.|45|||43|3757
+2026-12-25|Mr. Irrelevant|Drama|Paramount|Jonathan Levine|David Corenswet, Isabel May, David Krumholtz|The true story of John Tuggle, the last pick of the 1983 NFL draft.|90|93||62|2515
+2026-12-25|The Debut|Comedy|A24|Jesse Eisenberg|Julianne Moore, Paul Giamatti, Halle Bailey|A shy housewife cast in a community theater show becomes a zealous method actor.|92|84|Opened in five theaters December 11; goes wide December 25.|80|1227
+2026-12-25|Werwulf|Horror|Focus Features|Robert Eggers|Aaron Taylor-Johnson, Willem Dafoe, Lily-Rose Depp|A grim, folkloric werewolf tale of devotion and damnation.|80|82||66|2636
+2026-12-30|Look Back|Drama|GKIDS|Hirokazu Kore-eda|Natsuki Deguchi, Aju Makita, Furi Nanase, Rokka Okada|Two girls bond over drawing manga in this live-action version of Tatsuki Fujimoto's story.|88||Select theaters at first; goes nationwide January 15.|77|L
+2027-01-01|Pendulum|Horror,Thriller|Vertical|Mark Heyman|Joseph Gordon-Levitt, Phoebe Dynevor, Norman Reedus|A young couple at a new-age retreat must decide whether its practices heal or hide something terrifying.|||||W
 2027-01-06|You Deserve Each Other|Romance,Comedy|Prime Video||Penn Badgley, Meghann Fahy, Justin Long|A romantic comedy about an engaged couple at odds, from Sarah Hogle's novel.||
-2027-01-08|The Liberation|Thriller,Drama|Bleecker Street|Guy Nattiv|Carrie Coon, Bella Ramsey, Odessa Young, Lily James|A thriller set inside a cult.|89|||72
-2027-01-08|Everybody Digs Bill Evans|Drama|In theaters|Grant Gee|Anders Danielsen Lie|Jazz pianist Bill Evans reels after the sudden death of his bassist.|97|||82
-2027-01-08|Hurricanna|Drama|Magenta Light|Francesca Gregorini|Sylvia Hoeks, Holly Hunter, Mark Duplass|A drama about the final days of Anna Nicole Smith.||
-2027-01-08|Billy Knight|Drama|Magenta Edge||Al Pacino, Charlie Heaton, Diana Silvers|Plot details not confirmed.||
+2027-01-08|The Liberation|Thriller,Drama|Bleecker Street|Guy Nattiv|Carrie Coon, Bella Ramsey, Odessa Young, Lily James|A thriller set inside a cult.|89|||72|L
+2027-01-08|Everybody Digs Bill Evans|Drama|In theaters|Grant Gee|Anders Danielsen Lie|Jazz pianist Bill Evans reels after the sudden death of his bassist.|97|||82|L
+2027-01-08|Hurricanna|Drama|Magenta Light|Francesca Gregorini|Sylvia Hoeks, Holly Hunter, Mark Duplass|A drama about the final days of Anna Nicole Smith.|||||L
+2027-01-08|Billy Knight|Drama|Magenta Edge|Alec Griffen Roth|Al Pacino, Charlie Heaton, Diana Silvers|An aspiring filmmaker sets out across Hollywood to find a reclusive figure whose name was on a handkerchief his late father left him.|||||L
 2027-01-15|Children of Blood and Bone|Fantasy,Action|Paramount|Gina Prince-Bythewood|Thuso Mbedu, Damson Idris, Amandla Stenberg, Viola Davis|In Orïsha, a young woman joins the king's children to restore the magic stolen from her people.||
 2027-01-15|The Beekeeper 2|Action|Amazon MGM|Timo Tjahjanto|Jason Statham, Emmy Raver-Lampman, Jeremy Irons|Now a wanted man, Adam Clay has to save the president from rogue Beekeepers.||
-2027-01-15|River|Horror|Universal|Joshua Giuliano|Jane Levy, Jessica Rothe|A slasher from Blumhouse and Shudder. Plot details not confirmed.|95|||70
+2027-01-15|River|Horror|Universal|Joshua Giuliano|Jane Levy, Jessica Rothe, Max Mattern|Three estranged siblings taking their father's ashes down a remote river are hunted by a masked killer.|95|||70
 2027-01-15|The Take|Thriller,Action|Netflix|Fernando Meirelles|Denzel Washington, Robert Pattinson, Daisy Edgar-Jones|A former Army captain is recruited to rob the Manhattan bank where his girlfriend is a teller.||
 2027-01-15|Tangles|Animation,Drama|Independent Film Company|Leah Nelson|Cast not listed|A daughter copes with her mother's Alzheimer's, from Sarah Leavitt's graphic memoir.|95|||76
 2027-01-15|The Red Hangar|Drama,Thriller|In theaters||Cast not listed|An air force officer is tested by the first days of Chile's 1973 coup.|100|
 2027-01-22|Animal Friends|Comedy,Animation|Warner Bros.|Peter Atencio|Ryan Reynolds, Jason Momoa, Aubrey Plaza, Dan Levy|Two fugitive animals road-trip across America to find their old farm. An R-rated mix of live action and animation.||
 2027-01-22|Lords of War|Thriller,Action|Vertical|Andrew Niccol|Nicolas Cage, Bill Skarsgård, Laura Harrier|Arms dealer Yuri Orlov finds he has a son, and a rival, selling mercenary armies.||
 2027-01-22|Air Bud Returns|Comedy|Cineverse|Robert Vince|Aydin Artis, Tracy Ifeachor, Tyler Labine|After losing his father, a 12-year-old befriends a stray golden retriever and starts a basketball team.||
-2027-01-22|The Third Parent|Horror|Bleecker Street|Daniel Michaels|Rob Lowe, Roselyn Sánchez, Crispin Glover|Plot details not confirmed.||
+2027-01-22|The Third Parent|Horror|Bleecker Street|David Michaels|Rob Lowe, Roselyn Sánchez, Crispin Glover|A sinister stranger called Tommy Taffy moves in with a suburban family and forces them to live by his rules.||
 2027-01-29|Slayground|Horror,Action|A24|Jeremy Saulnier|Cory Michael Smith, Chase Sui Wonders, Imogen Poots|A horror-action thriller set on Halloween.||
-2027-01-29|The Rescue|Action,Drama|Paramount|Potsy Ponciroli|Brandon Sklenar, Josh Lucas, Hassie Harrison, Josh Duhamel|A Western action thriller. Plot details not confirmed.||
-2027-01-29|Visitation|Horror|Lionsgate||Olivia Cooke|Plot details not confirmed.||
-2027-01-29|Drag|Comedy,Thriller|Briarcliff|Raviv Ullman, Greg Yagolnitzer|Lizzy Caplan, Lucy DeVito, John Stamos|Plot details not confirmed.||
+2027-01-29|The Rescue|Action,Drama|Paramount|Potsy Ponciroli|Brandon Sklenar, Josh Lucas, Hassie Harrison, Josh Duhamel|A rodeo cowboy and his dog go after the people holding his daughter for ransom.||
+2027-01-29|Visitation|Horror|Lionsgate|Nicolas Pesce|Olivia Cooke, Isla Johnston, Alfie Allen, Olivia Williams|A teenager sent away to a remote convent becomes the obsession of a devout nun.||
+2027-01-29|Drag|Comedy,Thriller|Briarcliff|Raviv Ullman, Greg Yagolnitzer|Lizzy Caplan, Lucy DeVito, John Stamos|Two sisters are robbing a house when one throws out her back and the owner comes home.||
 2027-02-05|The Comeback King|Comedy|Universal|Judd Apatow|Glen Powell, Cristin Milioti, Madelyn Cline|A country star's career collapses over a false cheating rumor, so he goes back to college.||
 2027-02-05|Ice Age: Boiling Point|Animation,Comedy|20th Century / Disney|John C. Donkin|Ray Romano, John Leguizamo, Denis Leary, Queen Latifah|Manny, Sid and Diego return for their first big-screen adventure since 2016.||
 2027-02-05|Karoshi|Action,Sci-fi|Lionsgate|Takashi Doscher|Teo Yoo, Isabel May, Giancarlo Esposito, Cynthia Erivo|In near-future Manhattan, an outsider joins a brutal corporation to bring it down after a worker dies.||
 2027-02-05|Remain|Romance,Thriller|Warner Bros.|M. Night Shyamalan|Jake Gyllenhaal, Phoebe Dynevor|A supernatural romantic thriller Shyamalan developed with novelist Nicholas Sparks.|||One tracker lists February 14 instead.
-2027-02-05|Lice|Horror|Magenta Light|Jonathan Bensimon|Emile Hirsch, Justin Long, Kevin Connolly|Plot details not confirmed.||
+2027-02-05|Lice|Horror|Magenta Light|Jonathan Bensimon|Emile Hirsch, Justin Long, Kevin Connolly|A deadly parasite outbreak seals off a Long Island high school in the 1980s.||
 2027-02-12|Narnia: The Magician's Nephew|Fantasy|Theaters, then Netflix|Greta Gerwig|Emma Mackey, Carey Mulligan, Daniel Craig, Meryl Streep|Two London children are pulled into Narnia at the moment of its creation.||
-2027-02-12|Wishful Thinking|Romance,Comedy|Sony Pictures Classics|Graham Parkes|Maya Hawke, Lewis Pullman, Randall Park|Plot details not confirmed.||
+2027-02-12|Wishful Thinking|Romance,Comedy|Sony Pictures Classics|Graham Parkes|Maya Hawke, Lewis Pullman, Randall Park|A couple on the rocks find that the state of their relationship changes the world around them.||
 2027-02-12|In a Violent Nature 2|Horror|IFC||Cast not listed|The sequel to the slasher told from the killer's side.||
 2027-02-19|CoComelon: The Movie|Animation|Universal|Kat Good|SZA, Ike Barinholtz, Nicholas Hoult|JJ goes to kindergarten.||
 2027-02-19|Wife & Dog|Comedy,Thriller|Black Bear|Guy Ritchie|Benedict Cumberbatch, Rosamund Pike, Anthony Hopkins|Greed leads to betrayal and murder inside a British aristocratic family.||

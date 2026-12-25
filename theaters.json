@@ -84,13 +84,17 @@
       "2026-12-25": "12:00, 3:30, 7:00, 9:45",
       "2026-12-26": "12:00, 3:30, 7:00, 9:45",
       "2026-12-27": "12:00, 3:30, 7:00, 9:45",
-      "2026-12-28": "12:00, 3:30, 7:00, 9:45"
+      "2026-12-28": "12:00, 3:30, 7:00, 9:45",
+      "2026-12-29": "12:00, 3:30, 7:00, 9:45",
+      "2026-12-30": "12:00, 3:30, 9:45",
+      "2026-12-31": "12:00, 3:30, 7:00"
      }
     },
     {
      "t": "12 Angry Men",
      "times": {
-      "2026-12-27": "10:00 AM"
+      "2026-12-27": "10:00 AM",
+      "2026-12-30": "10:00 AM"
      }
     }
    ],
@@ -207,11 +211,11 @@
   "1946|It's a Wonderful Life|Drama,Fantasy||Frank Capra|James Stewart, Donna Reed|An angel shows a despairing man what his town would be without him.",
   "1957|12 Angry Men|Drama||Sidney Lumet|Henry Fonda, Lee J. Cobb|One juror asks eleven others to take a second look at a murder case.",
   "1995|Showgirls|Drama||Paul Verhoeven|Elizabeth Berkley, Kyle MacLachlan, Gina Gershon|A newcomer to Las Vegas claws her way up from exotic dancer to headliner.",
-  "2024|All We Imagine as Light|Drama||Payal Kapadia|Cast not listed|Working-class women in Mumbai find friendship between the city and a seaside village.",
+  "2024|All We Imagine as Light|Drama||Payal Kapadia|Kani Kusruti, Divya Prabha, Chhaya Kadam|Working-class women in Mumbai find friendship between the city and a seaside village.",
   "2027|American Dollhouse|Horror|||Hailley Lauren, Kelsey Pribilski, Tinus Seaux|A woman who inherits her childhood home is stalked by a neighbor who takes her for his dead mother.",
-  "|She Is Conann|Fantasy|||Cast not listed|A dog of the underworld recounts the six lives of Conann, each ended by her own future self.",
-  "|Inside the Yellow Cocoon Shell|Drama|||Cast not listed|After a fatal crash in Saigon, a man takes his sister-in-law's body and her young son home to rural Vietnam.",
-  "|Gazelle|Drama|||Cast not listed|A Turkish music teacher seeking asylum in New York is cut off from his wife and daughter.",
+  "|She Is Conann|Fantasy||Bertrand Mandico|Elina Löwensohn, Julia Riedler, Claire Duburcq|A dog of the underworld recounts the six lives of Conann, each ended by her own future self.",
+  "|Inside the Yellow Cocoon Shell|Drama||Phạm Thiên Ân|Le Phong Vu, Nguyen Thinh, Nguyen Thi Truc Quynh|After a fatal crash in Saigon, a man takes his sister-in-law's body and her young son home to rural Vietnam.",
+  "|Gazelle|Drama|||Nadir Sarıbacak, Faysal Ahmed, Ayhan Hulagu|A Turkish music teacher seeking asylum in New York is cut off from his wife and daughter.",
   "1971|Harold and Maude|Comedy,Romance||Hal Ashby|Ruth Gordon, Bud Cort|A young man obsessed with death meets an older woman who teaches him to live."
  ],
  "box": {
