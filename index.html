@@ -207,7 +207,7 @@ R.addEventListener('touchmove',e=>{if(!a)return;const t=e.touches[0],x=t.clientX
  if(e.cancelable)e.preventDefault();dx=t.clientX-a.x;if(e.timeStamp>lt)v=(t.clientX-lx)/(e.timeStamp-lt);lx=t.clientX;lt=e.timeStamp;
  const d=dx<0?1:-1;beside(d);move(N?dx:dx/4)},{passive:false});
 const end=async ok=>{const was=on;on=false;a=null;if(!was)return;const d=dx<0?1:-1,n=V[V.indexOf(S.v)+d];busy=true;
- if(ok&&n&&-d*v>-.1&&(Math.abs(dx)>innerWidth*.28||Math.abs(dx)>20&&Math.abs(v)>.3)){if(!calm)await move(-d*innerWidth,260);/* The incoming list becomes the list as it stands: rebuilding it here made the posters blink. */L.remove();L=N;N=null;side=0;L.id='list';L.className='w';L.removeAttribute('style');pick(n,true)}else{await move(0,calm?1:220);drop();move(0)}
+ if(ok&&n&&-d*v>-.1&&(Math.abs(dx)>innerWidth*.225||Math.abs(dx)>16&&Math.abs(v)>.24)){if(!calm)await move(-d*innerWidth,215);/* The incoming list becomes the list as it stands: rebuilding it here made the posters blink. */L.remove();L=N;N=null;side=0;L.id='list';L.className='w';L.removeAttribute('style');pick(n,true)}else{await move(0,calm?1:220);drop();move(0)}
  busy=false};
 R.addEventListener('touchend',()=>end(true));R.addEventListener('touchcancel',()=>end(false))}
 // Film drawer: slides up to open. Drag it down, tap above it, or tap the X to close.
