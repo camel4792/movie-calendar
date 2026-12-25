@@ -23,7 +23,7 @@ jobs:
         run: node posters.mjs
         env:
           TMDB_KEY: ${{ secrets.TMDB_KEY }}
-      - run: mkdir site && cp -r index.html movies.txt theaters.json posters.json manifest.webmanifest icons site/
+      - run: mkdir site && cp -r index.html movies.txt theaters.json posters.json manifest.webmanifest icons site/ && sed -i "s/BUILD_ID/$GITHUB_SHA/" site/index.html && echo "$GITHUB_SHA" > site/version.txt
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -158,13 +158,16 @@ const go=d=>$('#now').scrollBy({left:d*300,behavior:matchMedia('(prefers-reduced
 $('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);$('#now').onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();go(e.key=='ArrowRight'?1:-1)}};
 const cnt=M.filter(m=>!m.local&&days(m.date)>=0).length;$('#sum').textContent=`${cnt} films on the way, through December 2027`;
 draw();
+// Phones can hold an old copy of the page. Compare builds and fetch the new one when they differ.
+const BUILD='BUILD_ID',fresh=()=>fetch('./',{cache:'reload'}).catch(()=>{}).then(()=>location.reload());
+const check=()=>fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!/^[0-9a-f]{40}$/.test(v)||v==BUILD||$('#dlg').open)return;try{if(sessionStorage.up==v)return;sessionStorage.up=v}catch{return}fresh()}).catch(()=>{});
 {const P=$('#ptr'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let y0=null,x0=0,p=0,away=0;
 const put=v=>{P.style.opacity=Math.min(1,v/50);P.style.transform=`translateY(${v}px)`;if(!still)P.firstChild.style.rotate=v*4+'deg'};
-const go=()=>{P.classList.add('go');put(80);location.reload()};
+const go=()=>{P.classList.add('go');put(80);fresh()};
 addEventListener('touchstart',e=>{y0=scrollY<=0&&e.touches.length==1&&!$('#dlg').open?e.touches[0].clientY:null;x0=e.touches[0].clientX;p=0},{passive:true});
 addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0;if(p==0&&Math.abs(e.touches[0].clientX-x0)>Math.abs(d)){y0=null;return}p=scrollY<=0&&d>0?Math.min(100,d*.5):0;put(p)},{passive:true});
 addEventListener('touchend',()=>{if(y0==null)return;y0=null;p>=70?go():put(0)});addEventListener('touchcancel',()=>{y0=null;put(0)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>36e5)location.reload()})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>36e5)fresh();else check()});check()}
 document.addEventListener('error',e=>{const p=e.target.closest?.('.pic');if(p)p.outerHTML=draw0(M[p.dataset.i],p.dataset.w)},true);
 }catch(e){console.error(e);document.querySelector('#list').innerHTML='<p class="empty">The movie list did not load. Please refresh.</p>'}
 </script>
