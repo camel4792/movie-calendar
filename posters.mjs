@@ -16,9 +16,9 @@ async function api(path,args={}){
   return r.json();
 }
 // Storefronts inside other apps, and ad tiers, repeat the same service. Keep one of each, best known first.
-const names={'Amazon Prime Video':'Prime Video','Amazon Video':'Prime Video','Disney Plus':'Disney+','Paramount Plus':'Paramount+','Paramount Plus Essential':'Paramount+','Paramount Plus Premium':'Paramount+','Paramount+ with Showtime':'Paramount+','Apple TV Plus':'Apple TV','Apple TV+':'Apple TV','Apple TV Store':'Apple TV','Max':'HBO Max','Peacock Premium':'Peacock','Peacock Premium Plus':'Peacock','AMC Plus':'AMC+','AMC+':'AMC+','Google Play Movies':'Google Play','Fandango At Home':'Fandango at Home','Criterion Channel':'Criterion Channel','The Roku Channel':'Roku Channel'};
-const first=['Netflix','Hulu','HBO Max','Disney+','Apple TV','Prime Video','Peacock','Paramount+'],rank=n=>(first.indexOf(n)+1)||99;
-const list=(...a)=>{const o=new Map;for(const p of a.flat().filter(Boolean)){const raw=p.provider_name.trim();if(/(amazon|apple tv|roku premium|roku) channel$/i.test(raw)&&raw!=='The Roku Channel')continue;
+const names={'Amazon Prime Video':'Prime Video','Amazon Video':'Prime Video','Disney Plus':'Disney+','Paramount Plus':'Paramount+','Paramount Plus Essential':'Paramount+','Paramount Plus Premium':'Paramount+','Paramount+ with Showtime':'Paramount+','Apple TV Plus':'Apple TV','Apple TV+':'Apple TV','Apple TV Store':'Apple TV','Max':'HBO Max','Peacock Premium':'Peacock','Peacock Premium Plus':'Peacock','AMC Plus':'AMC+','MGM Plus':'MGM+','fuboTV':'Fubo','Tubi TV':'Tubi','YouTube Free':'YouTube','Amazon Prime Video Free':'Prime Video','Google Play Movies':'Google Play','Fandango At Home':'Fandango at Home','Criterion Channel':'Criterion Channel','The Roku Channel':'Roku Channel'};
+const first=['Netflix','Hulu','HBO Max','Disney+','Apple TV','Prime Video','Peacock','Paramount+'],live=['Fubo','Philo','Sling TV','YouTube TV','DIRECTV'],rank=n=>live.includes(n)?100:(first.indexOf(n)+1)||99;
+const list=(...a)=>{const o=new Map;for(const p of a.flat().filter(Boolean)){const raw=p.provider_name.trim();if(/^JustWatch|MX Player/.test(raw)||/(amazon|apple tv|roku premium|roku) channel$/i.test(raw)&&raw!=='The Roku Channel')continue;
   const n=raw.replace(/ (standard |basic )?with ads$/i,''),k=names[n]||n;if(!o.has(k))o.set(k,[k,p.logo_path||'',p.display_priority??99])}
   return [...o.values()].sort((x,y)=>rank(x[0])-rank(y[0])||x[2]-y[2]).map(x=>x.slice(0,2))};
 async function watch(id){
