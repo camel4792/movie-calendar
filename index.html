@@ -168,10 +168,10 @@ const hide=()=>{if(shutting||!Q.open)return;if(!phone()||calm){Q.close();rest();
 {let a=null,on=false,dy=0,ly=0,lt=0,v=0,t0=0;
 Q.addEventListener('touchstart',e=>{on=false;dy=v=0;const t=e.touches[0];a=phone()&&!shutting&&e.touches.length==1&&Q.scrollTop<=0?{x:t.clientX,y:t.clientY}:null;ly=t.clientY;lt=e.timeStamp},{passive:true});
 Q.addEventListener('touchmove',e=>{if(!a)return;const t=e.touches[0],x=t.clientX-a.x,y=t.clientY-a.y;
- if(!on){if(!x&&!y)return;if(y<=0||y<Math.abs(x)||!e.cancelable){a=null;return}e.preventDefault();if(y<5)return;on=true;a.y=t.clientY;t0=performance.now()}
+ if(!on){if(!x&&!y)return;if(y<=0||y<Math.abs(x)||!e.cancelable){a=null;return}e.preventDefault();if(y<5)return;on=true;a.y+=5;t0=e.timeStamp}
  if(e.cancelable)e.preventDefault();dy=Math.max(0,t.clientY-a.y);if(e.timeStamp>lt)v=(t.clientY-ly)/(e.timeStamp-lt);ly=t.clientY;lt=e.timeStamp;
  Q.style.transform=`translateY(${dy}px)`;Q.style.setProperty('--bd',(.69*(1-dy/innerHeight)).toFixed(3))},{passive:false});
-const done=ok=>{const was=on;on=false;a=null;if(!was)return;if(ok&&(dy>130||dy>20&&v>=0&&Math.max(v,dy/(performance.now()-t0+1))>.35))hide();else{Q.classList.add('mv');Q.getBoundingClientRect();Q.style.transform='translateY(0)';Q.style.setProperty('--bd',.69);setTimeout(()=>{if(!shutting&&!on)rest()},290)}};
+const done=ok=>{const was=on;on=false;a=null;if(!was)return;if(ok&&(dy>130||dy>20&&v>=0&&Math.max(v,dy/(performance.now()-t0+30))>.35))hide();else{Q.classList.add('mv');Q.getBoundingClientRect();Q.style.transform='translateY(0)';Q.style.setProperty('--bd',.69);setTimeout(()=>{if(!shutting&&!on)rest()},290)}};
 Q.addEventListener('touchend',()=>done(true));Q.addEventListener('touchcancel',()=>done(false))}
 const lock=()=>$('nav').classList.toggle('top',scrollY>0&&$('nav').getBoundingClientRect().top<=0);addEventListener('scroll',lock,{passive:true});
 $('#gen').innerHTML='<option value="">All genres</option>'+Object.keys(G).map(g=>`<option>${g}</option>`).join('');
