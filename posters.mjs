@@ -4,7 +4,7 @@ const key=(process.env.TMDB_KEY||'').trim(),out={},home={},miss=[],today=new Dat
 const slug=t=>t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.'’]/g,'');
 const norm=t=>slug(plain(t)).replace(/^the-|-the-movie$/g,'').replace(/-and-/g,'-');
-const alias={"Ocean's Eleven prequel":"Ocean's Prequel",'TMNT: Mutant Mayhem sequel':'Teenage Mutant Ninja Turtles: Mutant Mayhem 2'};
+const alias={'Ready or Not 2: Here I Come':'Ready or Not: Here I Come','Star Wars: The Mandalorian and Grogu':'The Mandalorian and Grogu',"Ocean's Eleven prequel":"Ocean's Prequel",'TMNT: Mutant Mayhem sequel':'Teenage Mutant Ninja Turtles: Mutant Mayhem 2'};
 const search=async q=>(await api('search/movie',{query:q})).results||[];
 async function api(path,args={}){
   const u=new URL('https://api.themoviedb.org/3/'+path);for(const k in args)u.searchParams.set(k,args[k]);
