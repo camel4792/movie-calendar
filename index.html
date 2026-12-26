@@ -221,17 +221,17 @@ R.addEventListener('touchend',()=>end(true));R.addEventListener('touchcancel',()
 // Scrolling up and down always wins: fingers wobble, so it takes a clear sideways push to count as a swipe, and turning vertical ends one.
 let way='',wx=0,low=0,idle=0,sx=0,sy=0,run=0;
 const over=async(to='')=>{const h=way=='h';way=to;sx=sy=run=0;if(!h||busy||!N&&!wx)return;busy=true;await move(0,calm?1:220);drop();move(0);wx=0;busy=false};
+// Passive on purpose: some browsers drop a whole scroll when its first event is cancelled. The page has no sideways scroll, and overscroll-behavior stops the back swipe.
 R.addEventListener('wheel',e=>{if(e.ctrlKey||on)return;const k=e.deltaMode?16:1,x=e.deltaX*k,y=e.deltaY*k,f=Math.abs(x);
  const g=Math.abs(y);clearTimeout(idle);idle=setTimeout(over,140);
  if(way=='v'){run=f>12&&f>3*g?run+1:0;if(run<3)return;way='';sx=sy=0}
  if(!way){if(e.target.closest('.days,.shelf,header,footer')){way='v';return}sx+=x;sy+=y;
-  if(Math.abs(sy)>=4&&Math.abs(sy)*1.6>=Math.abs(sx)){way='v';run=0;return}if(f>g&&e.cancelable)e.preventDefault();if(Math.abs(sx)<12)return;way='h';wx=0}
+  if(Math.abs(sy)>=4&&Math.abs(sy)*1.6>=Math.abs(sx)){way='v';run=0;return}if(Math.abs(sx)<12)return;way='h';wx=0}
  else if(g>f*1.2&&g>=3){over('v');return}
- if(e.cancelable)e.preventDefault();
  if(way=='done'){if(!busy&&(f>low*2+8||f>5&&x*low0<0)){way='h';wx=0}else{low=Math.min(low,f);return}}
  if(busy)return;wx-=x;const d=wx<0?1:-1;beside(d);if(!N){wx=Math.max(-160,Math.min(160,wx));move(wx/4);return}
  if(Math.abs(wx)<Math.min(150,innerWidth*.18)){move(wx);return}
- busy=true;way='done';low=f;low0=x;const from=Math.max(-innerWidth*.5,Math.min(innerWidth*.5,wx));move(from);L.getBoundingClientRect();turn(d,260).then(()=>{wx=0;busy=false})},{passive:false});
+ busy=true;way='done';low=f;low0=x;const from=Math.max(-innerWidth*.5,Math.min(innerWidth*.5,wx));move(from);L.getBoundingClientRect();turn(d,260).then(()=>{wx=0;busy=false})},{passive:true});
 let low0=0}
 addEventListener('keydown',e=>{if(/^(Tab|Arrow|Enter$| $)/.test(e.key))document.documentElement.classList.add('kb')},true);addEventListener('pointerdown',()=>document.documentElement.classList.remove('kb'),true);
 // Film drawer: slides up to open. Drag it down, tap above it, or tap the X to close.
