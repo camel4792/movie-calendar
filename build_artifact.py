@@ -33,6 +33,9 @@ g=subprocess.run(['git','show','FETCH_HEAD:streaming.json'],capture_output=True,
 if g.returncode:print('NOTE: no streaming list found; built without it')
 home={k:{'u':v['u'],'s':[[n,''] for n,_ in v['s']],'r':[[n,''] for n,_ in v['r']]} for k,v in (json.loads(g.stdout) if not g.returncode else {}).items()}
 
+g=subprocess.run(['git','show','FETCH_HEAD:runtimes.json'],capture_output=True,text=True)
+lens=json.loads(g.stdout) if not g.returncode else {}
+
 b=L['box'];assert re.fullmatch(D,b['friday']) and 1<=len(b['films'])<=10
 for t,g in b['films']:assert t in known and g>0,t
 assert [g for _,g in b['films']]==sorted((g for _,g in b['films']),reverse=True),'box office must be highest first'
@@ -46,14 +49,14 @@ style=re.search(r'<style>.*?</style>',s,re.S)[0]
 s=s[s.index('<body>')+6:s.rindex('</body>')].strip()
 sub(r'<div id="ptr".*?</div><div id="page"><script>.*?</script>','<div id="page">')
 sub(r"const get=async mode=>.*?(?=function use)","")
-sub(r"use\(await get\('no-cache'\)\)","use([$('#data').textContent,{},JSON.parse($('#theaters').textContent),JSON.parse($('#home').textContent)])")
+sub(r"use\(await get\('no-cache'\)\)","use([$('#data').textContent,{},JSON.parse($('#theaters').textContent),JSON.parse($('#home').textContent),JSON.parse($('#lens').textContent)])")
 sub(r"// Phones can hold an old copy.*?(?=document\.addEventListener\('error')",'''(async()=>{try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const id=await user?.id();if(!db||!id)return;
  col=db.collection('data/users/'+id);
  col.onSnapshot(s=>{if(s.metadata?.fromCache)return;saved=new Set(s.docs.filter(d=>d.data().saved).map(d=>d.id));mine=Object.fromEntries(s.docs.filter(d=>d.data().rating).map(d=>[d.id,d.data().rating]));keep();sync()},()=>{})}catch{}})();
 ''')
 sub(r'<p>Posters and service logos from .*?</p>','<p>Tile art is illustrative. Streaming from <a href="https://www.justwatch.com/">JustWatch</a>, via TMDB.</p>')
-sub(r'<script type="module">','<script id="data" type="text/plain">\n'+txt+'\n</script>\n<script id="theaters" type="application/json">'+json.dumps(L,ensure_ascii=False).replace('<','\\u003c')+'</script>\n<script id="home" type="application/json">'+json.dumps(home,ensure_ascii=False).replace('<','\\u003c')+'</script>\n<script type="module">')
+sub(r'<script type="module">','<script id="data" type="text/plain">\n'+txt+'\n</script>\n<script id="theaters" type="application/json">'+json.dumps(L,ensure_ascii=False).replace('<','\\u003c')+'</script>\n<script id="home" type="application/json">'+json.dumps(home,ensure_ascii=False).replace('<','\\u003c')+'</script>\n<script id="lens" type="application/json">'+json.dumps(lens)+'</script>\n<script type="module">')
 assert 'BUILD' not in s and 'get(' not in s.replace('.get(','') and 'fetch(' not in s and 'reload(' not in s
-meta='<meta name="claude:search" content="A phone-friendly movie calendar called Moving Pictures. See the top weekend box office, what is playing in theaters now, what is on at three New Orleans theaters, and releases through December 2027. See which streaming services have a film. Browse by date, genre or score, compare Tomatometer, Popcornmeter and Metascore, search titles and cast, tap a film for plot, cast and director, save films, and rate the ones already out. Illustrated poster tiles under a projector beam on midnight blue. Also: upcoming movies list, film release schedule.">\n<meta name="claude:viewport-fit-sides" content="cover">'
+meta='<meta name="claude:search" content="A phone-friendly movie calendar called Moving Pictures. See the top weekend box office, what is playing in theaters now, what is on at three New Orleans theaters, and releases through December 2027. See which streaming services have a film. Browse by date, genre or score, compare Tomatometer, Popcornmeter and Metascore, search titles and cast, tap a film for plot, running time, cast and director, save films, and rate the ones already out. Illustrated poster tiles under a projector beam on midnight blue. Also: upcoming movies list, film release schedule.">\n<meta name="claude:viewport-fit-sides" content="cover">'
 open(sys.argv[1],'w',encoding='utf-8').write('\n'.join([title,meta,font,style,s])+'\n')
 print(len(rows),'films and local listings OK; Claude version written')

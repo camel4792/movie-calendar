@@ -1,6 +1,6 @@
-// Looks up each film on TMDB. Writes posters.json, and streaming.json with where released films can be watched at home in the US (JustWatch data).
+// Looks up each film on TMDB. Writes posters.json, and streaming.json with where released films can be watched at home in the US (JustWatch data), and runtimes.json with lengths in minutes.
 import {readFile,writeFile} from 'node:fs/promises';
-const key=(process.env.TMDB_KEY||'').trim(),out={},home={},miss=[],today=new Date().toISOString().slice(0,10);
+const key=(process.env.TMDB_KEY||'').trim(),out={},home={},len={},miss=[],today=new Date().toISOString().slice(0,10);
 const slug=t=>t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.'’]/g,'');
 const norm=t=>slug(plain(t)).replace(/^the-|-the-movie$/g,'').replace(/-and-/g,'-');
@@ -21,12 +21,12 @@ const first=['Netflix','Hulu','HBO Max','Disney+','Apple TV','Prime Video','Peac
 const list=(...a)=>{const o=new Map;for(const p of a.flat().filter(Boolean)){const raw=p.provider_name.trim();if(/^JustWatch|MX Player/.test(raw)||/(amazon|apple tv|roku premium|roku) channel$/i.test(raw)&&raw!=='The Roku Channel')continue;
   const n=raw.replace(/ (standard |basic )?with ads$/i,''),k=names[n]||n;if(!o.has(k))o.set(k,[k,p.logo_path||'',p.display_priority??99])}
   return [...o.values()].sort((x,y)=>rank(x[0])-rank(y[0])||x[2]-y[2]).map(x=>x.slice(0,2))};
-async function watch(id){
-  const us=(await api(`movie/${id}/watch/providers`)).results?.US;if(!us)return;
+function watch(d){
+  const us=d['watch/providers']?.results?.US;if(!us)return;
   const s=list(us.flatrate,us.free,us.ads),r=list(us.rent,us.buy);
   if(s.length||r.length)return{u:us.link||'',s,r};
 }
-if(!key){console.log('No TMDB_KEY secret yet: publishing with drawings.');await writeFile('streaming.json','{}')}
+if(!key){console.log('No TMDB_KEY secret yet: publishing with drawings.');await writeFile('streaming.json','{}');await writeFile('runtimes.json','{}')}
 else for(const l of [...(await readFile('movies.txt','utf8')).trim().split('\n'),...JSON.parse(await readFile('theaters.json','utf8')).films]){
   // Local repertory films have only a year, or nothing, in place of a date.
   const [date,title]=l.split('|'),y=+date.slice(0,4),q=alias[title]||title;if(out[slug(title)])continue;
@@ -39,10 +39,11 @@ else for(const l of [...(await readFile('movies.txt','utf8')).trim().split('\n')
       const n=norm(q),part=m=>{const k=norm(m.title);return k.length>4&&(n.startsWith(k+'-')||k.startsWith(n+'-'))};
       const more=[...await search(q),...(q.includes(':')?await search(q.split(':')[0]):[])].filter(m=>near(m)&&(part(m)||norm(m.title)===n));
       if(more[0]){c.push(more[0]);console.log('Close match: '+title+' -> '+more[0].title)}}
-    if(c[0]){out[slug(title)]=c[0].poster_path;if(!date||date<=today)try{const w=await watch(c[0].id);if(w)home[slug(title)]=w}catch(e){console.log('No streaming answer: '+title+' ('+e.message+')')}}else miss.push(title);
+    if(c[0]){out[slug(title)]=c[0].poster_path;try{const d=await api('movie/'+c[0].id,{append_to_response:'watch/providers'});if(d.runtime>=40)len[slug(title)]=d.runtime;const w=!date||date<=today?watch(d):null;if(w)home[slug(title)]=w}catch(e){console.log('No details: '+title+' ('+e.message+')')}}else miss.push(title);
   }catch(e){if(/key/.test(e.message))throw e;miss.push(title+' ('+e.message+')')}
   await new Promise(r=>setTimeout(r,60));
 }
-await writeFile('posters.json',JSON.stringify(out));await writeFile('streaming.json',JSON.stringify(home));
+await writeFile('posters.json',JSON.stringify(out));await writeFile('streaming.json',JSON.stringify(home));await writeFile('runtimes.json',JSON.stringify(len));
+console.log(Object.keys(len).length+' running times');
 console.log(Object.keys(home).length+' films to watch at home');
 console.log(Object.keys(out).length+' posters found. No match: '+(miss.join('; ')||'none'));
