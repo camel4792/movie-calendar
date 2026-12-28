@@ -158,21 +158,21 @@
 2026-12-02|The Man with the Bag|Comedy,Action|Prime Video|Adam Shankman|Alan Ritchson, Arnold Schwarzenegger, Awkwafina|A rogue elf steals Santa's bag, putting Christmas at risk.|24|||36
 2026-12-04|Behemoth!|Drama|Searchlight|Tony Gilroy|Pedro Pascal, Olivia Wilde, Eva Victor|A gifted cellist returns home to Los Angeles after 20 years on the road.|79|85||71|350
 2026-12-04|Ray Gunn|Animation,Sci-fi|Netflix|Brad Bird|Sam Rockwell, Scarlett Johansson, Tom Waits|A detective chases aliens and murder through the future as 1939 imagined it.|90|96||72
-2026-12-04|The Gallerist|Comedy,Thriller|Roadside / Vertical|Cathy Yan|Natalie Portman, Jenna Ortega, Sterling K. Brown|An ambitious gallery owner clings to her place in elite society during Art Basel Miami.|43|61||46|2
-2026-12-04|Violent Night 2|Action,Comedy|Universal|Tommy Wirkola|David Harbour, Jared Harris, Kristen Bell|An embittered Santa battles a gangster terrorizing merchants at a mall.|42|79||44|1672
+2026-12-04|The Gallerist|Comedy,Thriller|Roadside / Vertical|Cathy Yan|Natalie Portman, Jenna Ortega, Sterling K. Brown|An ambitious gallery owner clings to her place in elite society during Art Basel Miami.|44|60||46|2
+2026-12-04|Violent Night 2|Action,Comedy|Universal|Tommy Wirkola|David Harbour, Jared Harris, Kristen Bell|An embittered Santa battles a gangster terrorizing merchants at a mall.|42|78||44|1672
 2026-12-11|Bad Day|Comedy|Netflix|Jake Szymanski|Cameron Diaz, Danielle Brooks, Rhenzy Feliz|A single mom tries to keep a promise to her daughter on the worst day of her life.|33|||33
 2026-12-11|Ink|Drama|In theaters|Danny Boyle|Jack O'Connell, Guy Pearce, Claire Foy|A band of visionaries and misfits launches a new kind of news operation.|74|74||71|84
 2026-12-11|Zero A.D.: The Birth of Christ|Drama|Angel Studios|Alejandro Gómez Monteverde|Sam Worthington|A dramatic retelling of the Nativity.|42|71||29|2824
 2026-12-11|Rose|Drama|In theaters|Markus Schleinzer|Sandra Hüller|In the 17th century, a woman passes as a male soldier and claims a farm.|92|||85|3
 2026-12-18|Avengers: Doomsday|Superhero,Action|Marvel / Disney|Anthony and Joe Russo|Robert Downey Jr., Pedro Pascal, Chris Hemsworth, Vanessa Kirby|Heroes from three universes come together against Doctor Doom.|39|80||38|4020
 2026-12-18|Dune: Part Three|Sci-fi,Drama|Warner Bros.|Denis Villeneuve|Timothée Chalamet, Zendaya, Jason Momoa, Florence Pugh|Nearly two decades after taking control, Paul Atreides rules as a ruthless emperor.|77|88||67|3602
-2026-12-23|The Angry Birds Movie 3|Animation,Comedy|In theaters|John Rice|Jason Sudeikis, Josh Gad, Rachel Bloom, Emma Myers|Red faces fatherhood and has to save the world.|24|83||38|2900
+2026-12-23|The Angry Birds Movie 3|Animation,Comedy|In theaters|John Rice|Jason Sudeikis, Josh Gad, Rachel Bloom, Emma Myers|Red faces fatherhood and has to save the world.|25|82||38|2900
 2026-12-25|Artificial|Drama,Comedy|Neon|Luca Guadagnino|Andrew Garfield, Billie Lourd, Monica Barbaro, Yura Borisov|The story of OpenAI and the race to build powerful AI.|89||Five screens in New York and Los Angeles at first; goes wide January 8.|75|5
 2026-12-25|Coward|Drama|In theaters|Lukas Dhont|Cast not listed|A First World War drama from the director of Close.|95|||71|L
-2026-12-25|Jumanji: Open World|Action,Comedy|Sony|Jake Kasdan|Dwayne Johnson, Kevin Hart, Jack Black, Karen Gillan|Jumanji breaks out of its game and brings the jungle to the players.|46|||43|3757
-2026-12-25|Mr. Irrelevant|Drama|Paramount|Jonathan Levine|David Corenswet, Isabel May, David Krumholtz|The true story of John Tuggle, the last pick of the 1983 NFL draft.|90|96||62|2515
+2026-12-25|Jumanji: Open World|Action,Comedy|Sony|Jake Kasdan|Dwayne Johnson, Kevin Hart, Jack Black, Karen Gillan|Jumanji breaks out of its game and brings the jungle to the players.|44|78||43|3757
+2026-12-25|Mr. Irrelevant|Drama|Paramount|Jonathan Levine|David Corenswet, Isabel May, David Krumholtz|The true story of John Tuggle, the last pick of the 1983 NFL draft.|91|97||62|2515
 2026-12-25|The Debut|Comedy|A24|Jesse Eisenberg|Julianne Moore, Paul Giamatti, Halle Bailey|A shy housewife cast in a community theater show becomes a zealous method actor.|92|81|Opened in five theaters December 11; goes wide December 25.|80|1227
-2026-12-25|Werwulf|Horror|Focus Features|Robert Eggers|Aaron Taylor-Johnson, Willem Dafoe, Lily-Rose Depp|A grim, folkloric werewolf tale of devotion and damnation.|81|80||66|2636
+2026-12-25|Werwulf|Horror|Focus Features|Robert Eggers|Aaron Taylor-Johnson, Willem Dafoe, Lily-Rose Depp|A grim, folkloric werewolf tale of devotion and damnation.|80|77||66|2636
 2026-12-30|Look Back|Drama|GKIDS|Hirokazu Kore-eda|Natsuki Deguchi, Aju Makita, Furi Nanase, Rokka Okada|Two girls bond over drawing manga in this live-action version of Tatsuki Fujimoto's story.|88||Select theaters at first; goes nationwide January 15.|77|L
 2027-01-01|Pendulum|Horror,Thriller|Vertical|Mark Heyman|Joseph Gordon-Levitt, Phoebe Dynevor, Norman Reedus|A young couple at a new-age retreat must decide whether its practices heal or hide something terrifying.|||||W
 2027-01-06|You Deserve Each Other|Romance,Comedy|Prime Video||Penn Badgley, Meghann Fahy, Justin Long|A romantic comedy about an engaged couple at odds, from Sarah Hogle's novel.||
