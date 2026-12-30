@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27",
+ "checked": "2026-12-30",
  "city": "New Orleans",
  "theaters": [
   {
@@ -11,22 +11,30 @@
     {
      "t": "Werwulf",
      "u": "https://www.thebroadtheater.com/movie/werwulf/",
-     "times": {}
+     "times": {
+      "2026-12-30": "11:45 AM, 2:20, 5:00, 7:35"
+     }
     },
     {
      "t": "The Debut",
      "u": "https://www.thebroadtheater.com/movie/the-debut/",
-     "times": {}
+     "times": {
+      "2026-12-30": "12:00, 2:15, 4:45, 7:15"
+     }
     },
     {
      "t": "Avengers: Doomsday",
      "u": "https://www.thebroadtheater.com/movie/avengers-doomsday/",
-     "times": {}
+     "times": {
+      "2026-12-30": "12:00, 3:30, 6:45"
+     }
     },
     {
      "t": "Dune: Part Three",
      "u": "https://www.thebroadtheater.com/movie/dune-part-three/",
-     "times": {}
+     "times": {
+      "2026-12-30": "12:20, 3:45, 7:00"
+     }
     }
    ],
    "soon": [
@@ -83,13 +91,27 @@
      "t": "Dune: Part Three",
      "times": {
       "2026-12-30": "12:00, 3:30, 9:45",
-      "2026-12-31": "12:00, 3:30, 7:00"
+      "2026-12-31": "12:00, 3:30, 7:00",
+      "2027-01-01": "12:00, 3:30, 7:00, 9:45",
+      "2027-01-02": "12:00, 3:30, 7:00, 9:45"
      }
     },
     {
      "t": "12 Angry Men",
      "times": {
       "2026-12-30": "10:00 AM"
+     }
+    },
+    {
+     "t": "For a Few Dollars More",
+     "times": {
+      "2026-12-30": "7:00"
+     }
+    },
+    {
+     "t": "The Passion of Joan of Arc",
+     "times": {
+      "2027-01-03": "10:00 AM"
      }
     }
    ],
@@ -213,6 +235,8 @@
  ],
  "films": [
   "1957|12 Angry Men|Drama||Sidney Lumet|Henry Fonda, Lee J. Cobb|One juror asks eleven others to take a second look at a murder case.",
+  "1965|For a Few Dollars More|Action,Drama||Sergio Leone|Clint Eastwood, Lee Van Cleef, Gian Maria Volonté|Two rival bounty hunters team up to track down a ruthless outlaw and his gang.",
+  "1928|The Passion of Joan of Arc|Drama||Carl Theodor Dreyer|Renée Falconetti, Eugène Silvain, Antonin Artaud|Joan of Arc faces her judges in the trial that leads to her execution.",
   "1995|Showgirls|Drama||Paul Verhoeven|Elizabeth Berkley, Kyle MacLachlan, Gina Gershon|A newcomer to Las Vegas claws her way up from exotic dancer to headliner.",
   "2024|All We Imagine as Light|Drama||Payal Kapadia|Kani Kusruti, Divya Prabha, Chhaya Kadam|Working-class women in Mumbai find friendship between the city and a seaside village.",
   "2027|American Dollhouse|Horror|||Hailley Lauren, Kelsey Pribilski, Tinus Seaux|A woman who inherits her childhood home is stalked by a neighbor who takes her for his dead mother.",
