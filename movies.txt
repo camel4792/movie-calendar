@@ -149,11 +149,11 @@
 2026-11-20|The Hunger Games: Sunrise on the Reaping|Sci-fi,Action|Lionsgate|Francis Lawrence|Joseph Zada, Jesse Plemons, Mckenna Grace, Ralph Fiennes|A prequel set 24 years before the original films, following young Haymitch into the Games.|66|93||55|2857
 2026-11-20|Elsinore|Drama|In theaters|Simon Stone|Andrew Scott, Olivia Colman, Billie Piper|The true story of actor Ian Charleson, who faces his own mortality with courage.|85|94||74|206
 2026-11-20|Josephine|Drama|Sumerian|Beth de Araújo|Mason Reeves, Channing Tatum, Gemma Chan|An eight-year-old girl witnesses a crime, and her family struggles with what follows.|95|91||84|18
-2026-11-20|Minotaur|Thriller,Drama|In theaters|Andrey Zvyagintsev|Dmitriy Mazurov, Iris Lebedeva|Intrigue and betrayal close in on a man as his survival becomes uncertain.|95|81||90|69
+2026-11-20|Minotaur|Thriller,Drama|In theaters|Andrey Zvyagintsev|Dmitriy Mazurov, Iris Lebedeva|Intrigue and betrayal close in on a man as his survival becomes uncertain.|95|79||90|69
 2026-11-25|Focker In-Law|Comedy|Universal|John Hamburg|Robert De Niro, Ben Stiller, Ariana Grande, Skyler Gisondo|Greg gets worried when his son brings home an FBI hostage negotiator.|36|85||39|2566
 2026-11-25|Hexed|Animation,Fantasy|Disney|Fawn Veerasunthorn, Jason Hand|Hailee Steinfeld, Rashida Jones, Jodie Foster, Walton Goggins|A teenager discovers magic in Disney's animated coming-of-age story.|68|89||57|2300
 2026-11-25|The Further Mis-Adventures of Cliff Booth|Thriller,Comedy|Netflix|David Fincher|Brad Pitt, Elizabeth Debicki, Scott Caan, Carla Gugino|Cliff Booth looks into murder and blackmail in 1977 Hollywood.|78|90||68|69
-2026-11-25|All of a Sudden|Drama|Neon|Ryusuke Hamaguchi|Virginie Efira, Tao Okamoto|Two women form a deep bond as one of them faces serious illness.|94|90||91|38
+2026-11-25|All of a Sudden|Drama|Neon|Ryusuke Hamaguchi|Virginie Efira, Tao Okamoto|Two women form a deep bond as one of them faces serious illness.|94|91||91|38
 2026-11-25|Bitter Christmas|Drama,Comedy|Sony Pictures Classics|Pedro Almodóvar|Bárbara Lennie, Leonardo Sbaraglia|Almodóvar's drama about a filmmaker who borrows from the lives around him.|76|||69|25
 2026-12-02|The Man with the Bag|Comedy,Action|Prime Video|Adam Shankman|Alan Ritchson, Arnold Schwarzenegger, Awkwafina|A rogue elf steals Santa's bag, putting Christmas at risk.|24|||36
 2026-12-04|Behemoth!|Drama|Searchlight|Tony Gilroy|Pedro Pascal, Olivia Wilde, Eva Victor|A gifted cellist returns home to Los Angeles after 20 years on the road.|79|85||71|350
@@ -164,8 +164,8 @@
 2026-12-11|Ink|Drama|In theaters|Danny Boyle|Jack O'Connell, Guy Pearce, Claire Foy|A band of visionaries and misfits launches a new kind of news operation.|74|74||71|84
 2026-12-11|Zero A.D.: The Birth of Christ|Drama|Angel Studios|Alejandro Gómez Monteverde|Sam Worthington|A dramatic retelling of the Nativity.|42|71||29|2824
 2026-12-11|Rose|Drama|In theaters|Markus Schleinzer|Sandra Hüller|In the 17th century, a woman passes as a male soldier and claims a farm.|92|||85|3
-2026-12-18|Avengers: Doomsday|Superhero,Action|Marvel / Disney|Anthony and Joe Russo|Robert Downey Jr., Pedro Pascal, Chris Hemsworth, Vanessa Kirby|Heroes from three universes come together against Doctor Doom.|39|80||38|4020
-2026-12-18|Dune: Part Three|Sci-fi,Drama|Warner Bros.|Denis Villeneuve|Timothée Chalamet, Zendaya, Jason Momoa, Florence Pugh|Nearly two decades after taking control, Paul Atreides rules as a ruthless emperor.|77|88||67|3602
+2026-12-18|Avengers: Doomsday|Superhero,Action|Marvel / Disney|Anthony and Joe Russo|Robert Downey Jr., Pedro Pascal, Chris Hemsworth, Vanessa Kirby|Heroes from three universes come together against Doctor Doom.|39|79||38|4020
+2026-12-18|Dune: Part Three|Sci-fi,Drama|Warner Bros.|Denis Villeneuve|Timothée Chalamet, Zendaya, Jason Momoa, Florence Pugh|Nearly two decades after taking control, Paul Atreides rules as a ruthless emperor.|77|87||67|3602
 2026-12-23|The Angry Birds Movie 3|Animation,Comedy|In theaters|John Rice|Jason Sudeikis, Josh Gad, Rachel Bloom, Emma Myers|Red faces fatherhood and has to save the world.|26|82||38|2900
 2026-12-25|Artificial|Drama,Comedy|Neon|Luca Guadagnino|Andrew Garfield, Billie Lourd, Monica Barbaro, Yura Borisov|The story of OpenAI and the race to build powerful AI.|89||Five screens in New York and Los Angeles at first; goes wide January 8.|75|5
 2026-12-25|Coward|Drama|In theaters|Lukas Dhont|Cast not listed|A First World War drama from the director of Close.|95|||71|L
@@ -173,7 +173,7 @@
 2026-12-25|Mr. Irrelevant|Drama|Paramount|Jonathan Levine|David Corenswet, Isabel May, David Krumholtz|The true story of John Tuggle, the last pick of the 1983 NFL draft.|91|96||62|2515
 2026-12-25|The Debut|Comedy|A24|Jesse Eisenberg|Julianne Moore, Paul Giamatti, Halle Bailey|A shy housewife cast in a community theater show becomes a zealous method actor.|92|81|Opened in five theaters December 11; goes wide December 25.|80|1227
 2026-12-25|Werwulf|Horror|Focus Features|Robert Eggers|Aaron Taylor-Johnson, Willem Dafoe, Lily-Rose Depp|A grim, folkloric werewolf tale of devotion and damnation.|81|77||66|2636
-2026-12-30|Look Back|Drama|GKIDS|Hirokazu Kore-eda|Natsuki Deguchi, Aju Makita, Furi Nanase, Rokka Okada|Two girls bond over drawing manga in this live-action version of Tatsuki Fujimoto's story.|88||Select theaters at first; goes nationwide January 15.|77|L
+2026-12-30|Look Back|Drama|GKIDS|Hirokazu Kore-eda|Natsuki Deguchi, Aju Makita, Furi Nanase, Rokka Okada|Two girls bond over drawing manga in this live-action version of Tatsuki Fujimoto's story.|86||Select theaters at first; goes nationwide January 15.|77|L
 2027-01-01|Pendulum|Horror,Thriller|Vertical|Mark Heyman|Joseph Gordon-Levitt, Phoebe Dynevor, Norman Reedus|A young couple at a new-age retreat must decide whether its practices heal or hide something terrifying.|||||W
 2027-01-06|You Deserve Each Other|Romance,Comedy|Prime Video||Penn Badgley, Meghann Fahy, Justin Long|A romantic comedy about an engaged couple at odds, from Sarah Hogle's novel.||
 2027-01-08|The Liberation|Thriller,Drama|Bleecker Street|Guy Nattiv|Carrie Coon, Bella Ramsey, Odessa Young, Lily James|A thriller set inside a cult.|90|||72|L
