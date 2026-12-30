@@ -4,6 +4,7 @@
  "theaters": [
   {
    "name": "The Broad Theater",
+   "daily": true,
    "address": "636 N Broad St",
    "url": "https://www.thebroadtheater.com/now-playing/",
    "now": [

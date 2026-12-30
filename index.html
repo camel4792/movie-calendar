@@ -157,13 +157,14 @@ const by=(a,f)=>{const o=new Map;a.forEach(m=>{const k=f(m);o.has(k)?o.get(k).pu
 const dates=a=>by(a,m=>fmt(m.date,{month:'long',year:'numeric'})).map(([k,v])=>`<section><h2>${k}</h2>${by(v,m=>+m.date).map(([d,x])=>{const n=days(x[0].date);return`<h3>${fmt(x[0].date,{weekday:'long',month:'long',day:'numeric'})}${n==0?', today':n==1?', tomorrow':''}</h3>${grid(x)}`}).join('')}</section>`).join('');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),pd=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)};
 const film=t=>{const k=M.find(m=>m.t==t);return k},lrow=(x,line)=>{const m=film(x.t);return m?`<div class="row"><button class="open" data-o="${m.i}">${art(m)}<span><b>${E(m.t)}</b><small>${E([m.yr&&m.local?m.yr:'',m.g.join(', ')].filter(Boolean).join(' · '))}</small><small class="tm">${line}</small>${sc(m)}${home(m)}</span></button>${star(m)}</div>`:''};
+// A theater marked "daily" (the Broad) has times for the day of the check only. On other days its films say Now playing.
 function local(fit){if(!T.theaters.length)return'<p class="empty">Local listings did not load. Pull down to try again.</p>';
  const ok=x=>{const m=film(x.t);return m&&fit(m)},ds=[...new Set(T.theaters.flatMap(t=>t.now.flatMap(x=>Object.keys(x.times))))].filter(d=>d>=day0).sort().slice(0,8);
  if(!ds.includes(S.d))S.d=ds[0]||day0;
  const lab=d=>d==day0?'Today':fmt(pd(d),{weekday:'short',month:'short',day:'numeric'});
  return(ds.length?`<div class="days" role="group" aria-label="Day">${ds.map(d=>`<button data-d="${d}" aria-pressed="${d==S.d}">${lab(d)}</button>`).join('')}</div>`:'')+T.theaters.map(t=>{
-  const timed=t.now.some(x=>Object.keys(x.times).length),a=t.now.filter(ok).filter(x=>x.times[S.d]||!Object.keys(x.times).length),s=t.soon.filter(ok).filter(x=>x.d>=day0),
-   later=t.now.filter(ok).filter(x=>!x.times[S.d]&&Object.keys(x.times).some(d=>d>S.d));
+  const timed=t.now.some(x=>Object.keys(x.times).length),a=t.now.filter(ok).filter(x=>x.times[S.d]||t.daily||!Object.keys(x.times).length),s=t.soon.filter(ok).filter(x=>x.d>=day0),
+   later=t.now.filter(ok).filter(x=>!t.daily&&!x.times[S.d]&&Object.keys(x.times).some(d=>d>S.d));
   return`<section><h2>${E(t.name)}</h2><p class="loc">${E(t.address)}</p>${a.length?`<div class="grid">${a.map(x=>lrow(x,x.times[S.d]?E(x.times[S.d]):'Now playing')).join('')}</div>`:`<p class="loc" style="padding-top:12px">No times listed for ${lab(S.d)}.</p>`}${later.length||s.length?`<h3>Coming up</h3><div class="grid">${later.map(x=>{const d=Object.keys(x.times).filter(d=>d>S.d).sort()[0];return lrow(x,lab(d)+', '+E(x.times[d]))}).join('')}${s.map(x=>lrow(x,(x.d==day0?'Today':fmt(pd(x.d),{weekday:'short',month:'short',day:'numeric'}))+(x.note?', '+E(x.note):''))).join('')}</div>`:''}<a class="more" target="_blank" rel="noopener" href="${E(t.url)}">${timed?'Tickets and full schedule':'Showtimes and tickets'}</a></section>`}).join('')+`<p class="loc" style="padding-top:20px">Checked ${fmt(pd(T.checked),{month:'long',day:'numeric'})}. Times are afternoon and evening unless marked AM. They can change, so confirm on the theater's site.</p>`}
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function view(){
