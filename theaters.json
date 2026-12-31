@@ -11,30 +11,22 @@
     {
      "t": "Werwulf",
      "u": "https://www.thebroadtheater.com/movie/werwulf/",
-     "times": {
-      "2026-12-30": "11:45 AM, 2:20, 5:00, 7:35"
-     }
+     "times": {}
     },
     {
      "t": "The Debut",
      "u": "https://www.thebroadtheater.com/movie/the-debut/",
-     "times": {
-      "2026-12-30": "12:00, 2:15, 4:45, 7:15"
-     }
+     "times": {}
     },
     {
      "t": "Avengers: Doomsday",
      "u": "https://www.thebroadtheater.com/movie/avengers-doomsday/",
-     "times": {
-      "2026-12-30": "12:00, 3:30, 6:45"
-     }
+     "times": {}
     },
     {
      "t": "Dune: Part Three",
      "u": "https://www.thebroadtheater.com/movie/dune-part-three/",
-     "times": {
-      "2026-12-30": "12:20, 3:45, 7:00"
-     }
+     "times": {}
     }
    ],
    "soon": [
@@ -90,22 +82,9 @@
     {
      "t": "Dune: Part Three",
      "times": {
-      "2026-12-30": "12:00, 3:30, 9:45",
       "2026-12-31": "12:00, 3:30, 7:00",
       "2027-01-01": "12:00, 3:30, 7:00, 9:45",
       "2027-01-02": "12:00, 3:30, 7:00, 9:45"
-     }
-    },
-    {
-     "t": "12 Angry Men",
-     "times": {
-      "2026-12-30": "10:00 AM"
-     }
-    },
-    {
-     "t": "For a Few Dollars More",
-     "times": {
-      "2026-12-30": "7:00"
      }
     },
     {
@@ -125,7 +104,6 @@
     {
      "t": "Avengers: Doomsday",
      "times": {
-      "2026-12-30": "12:00, 3:00, 3:30, 7:00, 9:15, 9:45",
       "2026-12-31": "12:00, 3:00, 3:30, 7:00",
       "2027-01-01": "12:30, 1:00, 3:20, 4:15, 6:10, 7:10, 9:00, 9:30",
       "2027-01-02": "12:30, 1:00, 3:20, 4:15, 6:10, 7:10, 9:00, 9:30",
@@ -137,7 +115,6 @@
     {
      "t": "Dune: Part Three",
      "times": {
-      "2026-12-30": "12:00, 4:00, 6:15, 7:00, 9:55",
       "2026-12-31": "12:00, 12:30, 4:00, 6:15, 7:00",
       "2027-01-01": "12:00, 3:15, 6:20, 9:15",
       "2027-01-02": "12:00, 3:15, 6:20, 9:15",
@@ -149,7 +126,6 @@
     {
      "t": "Jumanji: Open World",
      "times": {
-      "2026-12-30": "12:00, 2:30, 5:00, 7:30, 10:00",
       "2026-12-31": "12:00, 2:30, 5:00, 7:30",
       "2027-01-01": "12:00, 2:30, 5:00, 7:30, 9:50",
       "2027-01-02": "12:00, 2:30, 5:00, 7:30, 9:50",
@@ -161,7 +137,6 @@
     {
      "t": "Werwulf",
      "times": {
-      "2026-12-30": "12:15, 2:45, 5:15, 7:45, 10:15",
       "2026-12-31": "12:15, 2:45, 5:15, 7:45",
       "2027-01-01": "12:15, 2:35, 4:55, 7:15, 9:35, 10:00",
       "2027-01-02": "12:15, 2:35, 4:55, 7:15, 9:35, 10:00",
@@ -173,7 +148,6 @@
     {
      "t": "Mr. Irrelevant",
      "times": {
-      "2026-12-30": "12:00, 2:30, 5:00, 7:30",
       "2026-12-31": "12:00, 2:30, 5:00, 7:30",
       "2027-01-01": "12:00, 2:25, 7:30, 9:50",
       "2027-01-02": "12:00, 2:25, 7:30, 9:50",
@@ -185,7 +159,6 @@
     {
      "t": "The Debut",
      "times": {
-      "2026-12-30": "12:30, 3:00, 5:30, 8:00, 10:15",
       "2026-12-31": "12:30, 3:00, 5:30, 8:00",
       "2027-01-01": "12:00, 2:05, 4:10, 6:15, 8:20, 10:15",
       "2027-01-02": "12:00, 2:05, 4:10, 6:15, 8:20, 10:15",
@@ -197,7 +170,6 @@
     {
      "t": "The Angry Birds Movie 3",
      "times": {
-      "2026-12-30": "12:00, 2:00, 10:00",
       "2026-12-31": "12:00, 2:00, 4:00, 6:00, 8:00",
       "2027-01-01": "12:00, 2:00, 4:00, 6:00, 8:00, 10:00",
       "2027-01-02": "12:00, 2:00, 4:00, 6:00, 8:00, 10:00",
@@ -209,7 +181,6 @@
     {
      "t": "Minotaur",
      "times": {
-      "2026-12-30": "12:00, 5:00, 7:40",
       "2027-01-01": "4:45",
       "2027-01-02": "4:45",
       "2027-01-03": "4:45",
@@ -220,7 +191,6 @@
     {
      "t": "Wild Horse Nine",
      "times": {
-      "2026-12-30": "2:45, 10:15",
       "2026-12-31": "2:45, 5:00",
       "2027-01-01": "12:00, 2:20, 4:40, 7:00",
       "2027-01-02": "12:00, 2:20, 4:40, 7:00",
@@ -234,8 +204,6 @@
   }
  ],
  "films": [
-  "1957|12 Angry Men|Drama||Sidney Lumet|Henry Fonda, Lee J. Cobb|One juror asks eleven others to take a second look at a murder case.",
-  "1965|For a Few Dollars More|Action,Drama||Sergio Leone|Clint Eastwood, Lee Van Cleef, Gian Maria Volonté|Two rival bounty hunters team up to track down a ruthless outlaw and his gang.",
   "1928|The Passion of Joan of Arc|Drama||Carl Theodor Dreyer|Renée Falconetti, Eugène Silvain, Antonin Artaud|Joan of Arc faces her judges in the trial that leads to her execution.",
   "1995|Showgirls|Drama||Paul Verhoeven|Elizabeth Berkley, Kyle MacLachlan, Gina Gershon|A newcomer to Las Vegas claws her way up from exotic dancer to headliner.",
   "2024|All We Imagine as Light|Drama||Payal Kapadia|Kani Kusruti, Divya Prabha, Chhaya Kadam|Working-class women in Mumbai find friendship between the city and a seaside village.",
