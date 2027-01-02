@@ -166,8 +166,8 @@
 2026-12-11|Rose|Drama|In theaters|Markus Schleinzer|Sandra Hüller|In the 17th century, a woman passes as a male soldier and claims a farm.|92|||85|3
 2026-12-18|Avengers: Doomsday|Superhero,Action|Marvel / Disney|Anthony and Joe Russo|Robert Downey Jr., Pedro Pascal, Chris Hemsworth, Vanessa Kirby|Heroes from three universes come together against Doctor Doom.|39|79||38|4020
 2026-12-18|Dune: Part Three|Sci-fi,Drama|Warner Bros.|Denis Villeneuve|Timothée Chalamet, Zendaya, Jason Momoa, Florence Pugh|Nearly two decades after taking control, Paul Atreides rules as a ruthless emperor.|77|87||67|3602
-2026-12-23|The Angry Birds Movie 3|Animation,Comedy|In theaters|John Rice|Jason Sudeikis, Josh Gad, Rachel Bloom, Emma Myers|Red faces fatherhood and has to save the world.|28|81||38|3118
-2026-12-25|Artificial|Drama,Comedy|Neon|Luca Guadagnino|Andrew Garfield, Billie Lourd, Monica Barbaro, Yura Borisov|The story of OpenAI and the race to build powerful AI.|90|80|Five screens in New York and Los Angeles at first; goes wide January 8.|75|5
+2026-12-23|The Angry Birds Movie 3|Animation,Comedy|In theaters|John Rice|Jason Sudeikis, Josh Gad, Rachel Bloom, Emma Myers|Red faces fatherhood and has to save the world.|27|81||38|3118
+2026-12-25|Artificial|Drama,Comedy|Neon|Luca Guadagnino|Andrew Garfield, Billie Lourd, Monica Barbaro, Yura Borisov|The story of OpenAI and the race to build powerful AI.|91|80|Five screens in New York and Los Angeles at first; goes wide January 8.|75|5
 2026-12-25|Coward|Drama|In theaters|Lukas Dhont|Cast not listed|A First World War drama from the director of Close.|93|||71|4
 2026-12-25|Jumanji: Open World|Action,Comedy|Sony|Jake Kasdan|Dwayne Johnson, Kevin Hart, Jack Black, Karen Gillan|Jumanji breaks out of its game and brings the jungle to the players.|41|78||43|3757
 2026-12-25|Mr. Irrelevant|Drama|Paramount|Jonathan Levine|David Corenswet, Isabel May, David Krumholtz|The true story of John Tuggle, the last pick of the 1983 NFL draft.|88|97||62|2585
